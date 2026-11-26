@@ -5,7 +5,8 @@ import {
   ShieldAlert, ShieldCheck, CheckCircle, AlertTriangle, TrendingDown,
   TrendingUp, Minus, Settings2, SlidersHorizontal, CheckSquare, Square,
   RotateCcw, MapPin, Eye, FileSpreadsheet, UserCheck, ChevronDown, ChevronUp,
-  BarChart3, Table as TableIcon, FileDown, Loader2, Image as ImageIcon
+  BarChart3, Table as TableIcon, FileDown, Loader2, Image as ImageIcon,
+  Trophy, Medal, Award, Building2
 } from 'lucide-react';
 import { jsPDF } from 'jspdf';
 import html2canvas from 'html2canvas';
@@ -14,6 +15,10 @@ import {
   ResponsiveContainer, Legend, LabelList
 } from 'recharts';
 import { DEFAULT_ZONE_DATA } from '../components/ZoneIndicators';
+import INITIAL_ZONE_MONTHLY_DATA from '../data/zoneMonthlyIndicatorsData.json';
+import INITIAL_DIP_DATA from '../data/dipIndicatorsData.json';
+
+const ALL_MONTH_NAMES = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
 
 const YEAR_COLORS = {
   2021: '#64748b',
@@ -85,6 +90,11 @@ const Reports = () => {
   const [includeCrimes, setIncludeCrimes] = useState(true);
   const [includeProd, setIncludeProd] = useState(true);
   const [includeZones, setIncludeZones] = useState(true);
+  const [includeZoneMonths, setIncludeZoneMonths] = useState(true);
+  const [includeCicomRank, setIncludeCicomRank] = useState(true);
+  const [zoneMonthScope, setZoneMonthScope] = useState('LESTE'); // 'LESTE' | 'TODAS'
+  const [cicomRankScope, setCicomRankScope] = useState('LESTE'); // 'LESTE' | 'TODAS'
+  const [cicomRankSort, setCicomRankSort] = useState('queda_pct'); // 'queda_pct' | 'volume' | 'queda_abs'
 
   // Elementos Visuais
   const [includeKPIs, setIncludeKPIs] = useState(true);
@@ -113,6 +123,26 @@ const Reports = () => {
       return saved ? JSON.parse(saved) : DEFAULT_ZONE_DATA;
     } catch {
       return DEFAULT_ZONE_DATA;
+    }
+  }, []);
+
+  // Carrega dados mensais por zona (para Seção 4)
+  const zoneMonthlyData = useMemo(() => {
+    try {
+      const saved = localStorage.getItem('sisgep_zone_monthly_indicators_v2');
+      return saved ? JSON.parse(saved) : INITIAL_ZONE_MONTHLY_DATA;
+    } catch {
+      return INITIAL_ZONE_MONTHLY_DATA;
+    }
+  }, []);
+
+  // Carrega dados de indicadores por DIP/CICOM (para Seção 5)
+  const dipData = useMemo(() => {
+    try {
+      const saved = localStorage.getItem('sisgep_dip_indicators_v1');
+      return saved ? JSON.parse(saved) : INITIAL_DIP_DATA;
+    } catch {
+      return INITIAL_DIP_DATA;
     }
   }, []);
 
@@ -190,6 +220,83 @@ const Reports = () => {
   const roubosTarget = getMonthsTotal('stats', targetYear, 'ROUBO');
   const roubosBadge = getComparisonBadge(roubosBase, roubosTarget, true);
 
+  // Dados mensais para a Seção 4: Comparativo por Meses (Zona)
+  const zoneMonthlyFiltered = useMemo(() => {
+    if (zoneMonthScope === 'LESTE') {
+      const lesteZone = zoneMonthlyData.find(z => z.zona === 'LESTE') || zoneMonthlyData[1];
+      if (!lesteZone) return [];
+      return lesteZone.itens.map(item => {
+        const monthsVals = {};
+        selectedMonths.forEach(mIdx => {
+          const mName = ALL_MONTH_NAMES[mIdx];
+          monthsVals[mName] = Number(item.meses?.[mName]?.[targetYear] || 0);
+        });
+        const totTarget = selectedMonths.reduce((acc, mIdx) => acc + Number(item.meses?.[ALL_MONTH_NAMES[mIdx]]?.[targetYear] || 0), 0);
+        const totBase = selectedMonths.reduce((acc, mIdx) => acc + Number(item.meses?.[ALL_MONTH_NAMES[mIdx]]?.[baseYear] || 0), 0);
+        return {
+          natureza: item.natureza,
+          monthsVals,
+          totTarget,
+          totBase
+        };
+      });
+    } else {
+      return zoneMonthlyData.map(z => {
+        const monthsVals = {};
+        selectedMonths.forEach(mIdx => {
+          const mName = ALL_MONTH_NAMES[mIdx];
+          monthsVals[mName] = z.itens.reduce((acc, it) => acc + Number(it.meses?.[mName]?.[targetYear] || 0), 0);
+        });
+        const totTarget = z.itens.reduce((acc, it) => {
+          return acc + selectedMonths.reduce((mAcc, mIdx) => mAcc + Number(it.meses?.[ALL_MONTH_NAMES[mIdx]]?.[targetYear] || 0), 0);
+        }, 0);
+        const totBase = z.itens.reduce((acc, it) => {
+          return acc + selectedMonths.reduce((mAcc, mIdx) => mAcc + Number(it.meses?.[ALL_MONTH_NAMES[mIdx]]?.[baseYear] || 0), 0);
+        }, 0);
+        return {
+          zona: z.zona,
+          monthsVals,
+          totTarget,
+          totBase
+        };
+      });
+    }
+  }, [zoneMonthlyData, zoneMonthScope, selectedMonths, baseYear, targetYear]);
+
+  // Ranking de CICOMs para a Seção 5: Comparativo por Rank (Cicom's)
+  const rankedCicoms = useMemo(() => {
+    const list = dipData
+      .filter(d => {
+        if (cicomRankScope === 'LESTE') return d.zona === 'LESTE';
+        return true;
+      })
+      .map(d => {
+        const cicomName = d.dip ? d.dip.replace('º DIP', 'ª CICOM') : '';
+        const totBase = d.itens.reduce((acc, curr) => acc + Number(curr['v' + baseYear] || 0), 0);
+        const totTarget = d.itens.reduce((acc, curr) => acc + Number(curr['v' + targetYear] || 0), 0);
+        const diff = totTarget - totBase;
+        const varPct = totBase > 0 ? (diff / totBase) * 100 : 0;
+        return {
+          dip: d.dip,
+          cicom: cicomName,
+          zona: d.zona,
+          totBase,
+          totTarget,
+          diff,
+          varPct
+        };
+      });
+
+    if (cicomRankSort === 'volume') {
+      list.sort((a, b) => a.totTarget - b.totTarget);
+    } else if (cicomRankSort === 'queda_abs') {
+      list.sort((a, b) => a.diff - b.diff);
+    } else {
+      list.sort((a, b) => a.varPct - b.varPct);
+    }
+    return list;
+  }, [dipData, cicomRankScope, cicomRankSort, baseYear, targetYear]);
+
   // Exportar dados como CSV
   const handleExportCsv = () => {
     let csv = `RELATORIO: ${reportTitle}\nPERIODO: ${getPeriodLabel()} - ${rangeLabel}\n\n`;
@@ -214,6 +321,28 @@ const Reports = () => {
         const b = getComparisonBadge(getMonthsTotal('prod', baseYear, item), getMonthsTotal('prod', targetYear, item), false);
         row.push(b.text.replace('👍', ''));
         csv += `${row.join(';')}\n`;
+      });
+      csv += `\n`;
+    }
+
+    if (includeZoneMonths) {
+      csv += `--- COMPARATIVO POR MESES (ZONA - ${zoneMonthScope}) ---\n`;
+      csv += `${zoneMonthScope === 'LESTE' ? 'NATUREZA' : 'ZONA'};${selectedMonths.map(m => ALL_MONTH_NAMES[m]).join(';')};TOTAL ${targetYear};TOTAL ${baseYear};COMPARATIVO\n`;
+      zoneMonthlyFiltered.forEach(row => {
+        const b = getComparisonBadge(row.totBase, row.totTarget, true);
+        const name = zoneMonthScope === 'LESTE' ? row.natureza : `ZONA ${row.zona}`;
+        const monthCols = selectedMonths.map(m => row.monthsVals[ALL_MONTH_NAMES[m]] ?? 0).join(';');
+        csv += `${name};${monthCols};${row.totTarget};${row.totBase};${b.text.replace('👍', '')}\n`;
+      });
+      csv += `\n`;
+    }
+
+    if (includeCicomRank) {
+      csv += `--- COMPARATIVO POR RANK (CICOMS - ${cicomRankScope}) ---\n`;
+      csv += `POSICAO;CICOM;DIP;ZONA;REGISTROS ${baseYear};REGISTROS ${targetYear};DIFERENCA;VARIACAO %\n`;
+      rankedCicoms.forEach((c, idx) => {
+        const b = getComparisonBadge(c.totBase, c.totTarget, true);
+        csv += `${idx + 1};${c.cicom};${c.dip};${c.zona};${c.totBase};${c.totTarget};${c.diff};${b.text.replace('👍', '')}\n`;
       });
       csv += `\n`;
     }
@@ -620,15 +749,27 @@ const Reports = () => {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
                   <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.75rem', cursor: 'pointer', color: 'var(--text-color)' }}>
                     <input type="checkbox" checked={includeCrimes} onChange={e => setIncludeCrimes(e.target.checked)} />
-                    Índices Criminais
+                    1. Índices Criminais
                   </label>
                   <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.75rem', cursor: 'pointer', color: 'var(--text-color)' }}>
                     <input type="checkbox" checked={includeProd} onChange={e => setIncludeProd(e.target.checked)} />
-                    Produtividade Policial
+                    2. Produtividade Policial
                   </label>
                   <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.75rem', cursor: 'pointer', color: 'var(--text-color)' }}>
                     <input type="checkbox" checked={includeZones} onChange={e => setIncludeZones(e.target.checked)} />
-                    Indicadores por Zona
+                    3. Região Policial
+                  </label>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.75rem', cursor: 'pointer', color: 'var(--text-color)' }}>
+                    <input type="checkbox" checked={includeZoneMonths} onChange={e => setIncludeZoneMonths(e.target.checked)} />
+                    4. Comparativo por Meses
+                  </label>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.75rem', cursor: 'pointer', color: 'var(--text-color)' }}>
+                    <input type="checkbox" checked={includeCicomRank} onChange={e => setIncludeCicomRank(e.target.checked)} />
+                    5. Rank das Cicom's
+                  </label>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.75rem', cursor: 'pointer', color: 'var(--text-color)' }}>
+                    <input type="checkbox" checked={includeNotes} onChange={e => setIncludeNotes(e.target.checked)} />
+                    6. Parecer do Comando
                   </label>
                   <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.75rem', cursor: 'pointer', color: 'var(--text-color)' }}>
                     <input type="checkbox" checked={includeKPIs} onChange={e => setIncludeKPIs(e.target.checked)} />
@@ -642,10 +783,85 @@ const Reports = () => {
                     <input type="checkbox" checked={includeCharts} onChange={e => setIncludeCharts(e.target.checked)} />
                     Gráficos Comparativos
                   </label>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.75rem', cursor: 'pointer', color: 'var(--text-color)' }}>
-                    <input type="checkbox" checked={includeNotes} onChange={e => setIncludeNotes(e.target.checked)} />
-                    Parecer do Comando
-                  </label>
+                </div>
+
+                {/* Opções de Escopo para Meses e Rank */}
+                <div style={{ marginTop: '10px', paddingTop: '8px', borderTop: '1px solid var(--surface-border)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.70rem' }}>
+                    <span style={{ color: 'var(--text-muted)', fontWeight: '700' }}>Escopo Meses:</span>
+                    <div style={{ display: 'flex', gap: '4px' }}>
+                      <button
+                        type="button"
+                        onClick={() => setZoneMonthScope('LESTE')}
+                        style={{
+                          fontSize: '0.62rem',
+                          padding: '2px 6px',
+                          borderRadius: '4px',
+                          border: '1px solid var(--surface-border)',
+                          background: zoneMonthScope === 'LESTE' ? 'var(--primary-color)' : 'transparent',
+                          color: zoneMonthScope === 'LESTE' ? '#fff' : 'var(--text-muted)',
+                          cursor: 'pointer',
+                          fontWeight: '700'
+                        }}
+                      >
+                        Zona Leste
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setZoneMonthScope('TODAS')}
+                        style={{
+                          fontSize: '0.62rem',
+                          padding: '2px 6px',
+                          borderRadius: '4px',
+                          border: '1px solid var(--surface-border)',
+                          background: zoneMonthScope === 'TODAS' ? 'var(--primary-color)' : 'transparent',
+                          color: zoneMonthScope === 'TODAS' ? '#fff' : 'var(--text-muted)',
+                          cursor: 'pointer',
+                          fontWeight: '700'
+                        }}
+                      >
+                        Todas as Zonas
+                      </button>
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.70rem' }}>
+                    <span style={{ color: 'var(--text-muted)', fontWeight: '700' }}>Escopo Rank Cicom's:</span>
+                    <div style={{ display: 'flex', gap: '4px' }}>
+                      <button
+                        type="button"
+                        onClick={() => setCicomRankScope('LESTE')}
+                        style={{
+                          fontSize: '0.62rem',
+                          padding: '2px 6px',
+                          borderRadius: '4px',
+                          border: '1px solid var(--surface-border)',
+                          background: cicomRankScope === 'LESTE' ? '#d97706' : 'transparent',
+                          color: cicomRankScope === 'LESTE' ? '#fff' : 'var(--text-muted)',
+                          cursor: 'pointer',
+                          fontWeight: '700'
+                        }}
+                      >
+                        8 Cicom's (Leste)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setCicomRankScope('TODAS')}
+                        style={{
+                          fontSize: '0.62rem',
+                          padding: '2px 6px',
+                          borderRadius: '4px',
+                          border: '1px solid var(--surface-border)',
+                          background: cicomRankScope === 'TODAS' ? '#d97706' : 'transparent',
+                          color: cicomRankScope === 'TODAS' ? '#fff' : 'var(--text-muted)',
+                          cursor: 'pointer',
+                          fontWeight: '700'
+                        }}
+                      >
+                        30 Cicom's (Manaus)
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -1229,7 +1445,345 @@ const Reports = () => {
           </section>
         )}
 
-        {/* 5. PARECER / DESPACHO DO COMANDO */}
+        {/* 4. MÓDULO: COMPARATIVO POR MESES (ZONA) */}
+        {includeZoneMonths && (
+          <section style={{ marginBottom: '1.2rem', pageBreakInside: 'avoid' }}>
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              borderBottom: '1.5px solid #e2e8f0',
+              paddingBottom: '3px',
+              marginBottom: '0.45rem',
+              flexWrap: 'wrap',
+              gap: '6px'
+            }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <Calendar size={15} color="#059669" />
+                <h3 style={{ fontSize: '0.76rem', fontWeight: '800', color: '#0f172a', margin: 0, textTransform: 'uppercase' }}>
+                  4. Comparativo por Meses ({zoneMonthScope === 'LESTE' ? 'Zona Leste' : 'Todas as Zonas'}) • {targetYear}
+                </h3>
+              </div>
+
+              <div className="no-print" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                <button
+                  type="button"
+                  onClick={() => setZoneMonthScope('LESTE')}
+                  style={{
+                    padding: '2px 8px',
+                    fontSize: '0.60rem',
+                    fontWeight: '700',
+                    borderRadius: '4px',
+                    border: 'none',
+                    cursor: 'pointer',
+                    background: zoneMonthScope === 'LESTE' ? '#059669' : '#f1f5f9',
+                    color: zoneMonthScope === 'LESTE' ? '#fff' : '#64748b'
+                  }}
+                >
+                  Zona Leste
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setZoneMonthScope('TODAS')}
+                  style={{
+                    padding: '2px 8px',
+                    fontSize: '0.60rem',
+                    fontWeight: '700',
+                    borderRadius: '4px',
+                    border: 'none',
+                    cursor: 'pointer',
+                    background: zoneMonthScope === 'TODAS' ? '#059669' : '#f1f5f9',
+                    color: zoneMonthScope === 'TODAS' ? '#fff' : '#64748b'
+                  }}
+                >
+                  Todas as Zonas
+                </button>
+              </div>
+            </div>
+
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'center', fontSize: '0.62rem' }}>
+                <thead>
+                  <tr style={{ background: '#f1f5f9', color: '#0f172a', fontWeight: '800', textTransform: 'uppercase', borderBottom: '1.5px solid #cbd5e1' }}>
+                    <th style={{ padding: '4px 6px', textAlign: 'left' }}>
+                      {zoneMonthScope === 'LESTE' ? 'NATUREZA CRIMINAL' : 'ZONA POLICIAL'}
+                    </th>
+                    {selectedMonths.map(mIdx => (
+                      <th key={mIdx} style={{ padding: '4px 3px' }}>
+                        {ALL_MONTH_NAMES[mIdx]}
+                      </th>
+                    ))}
+                    <th style={{ padding: '4px 5px', background: '#fee2e2', color: '#dc2626', fontWeight: '900' }}>
+                      {targetYear}
+                    </th>
+                    <th style={{ padding: '4px 5px', background: '#e0f2fe', color: '#0369a1' }}>
+                      {baseYear}
+                    </th>
+                    <th style={{ padding: '4px 6px' }}>COMPARATIVO</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {zoneMonthlyFiltered.map((row, idx) => {
+                    const badge = getComparisonBadge(row.totBase, row.totTarget, true);
+                    const BadgeIcon = badge.icon;
+                    return (
+                      <tr key={idx} style={{ borderBottom: '1px solid #e2e8f0', background: idx % 2 === 0 ? '#ffffff' : '#f8fafc' }}>
+                        <td style={{ padding: '3px 6px', textAlign: 'left', fontWeight: '700', color: '#0f172a' }}>
+                          {zoneMonthScope === 'LESTE' ? row.natureza : `ZONA ${row.zona}`}
+                        </td>
+                        {selectedMonths.map(mIdx => (
+                          <td key={mIdx} style={{ padding: '3px 3px', color: '#475569' }}>
+                            {row.monthsVals[ALL_MONTH_NAMES[mIdx]] ?? 0}
+                          </td>
+                        ))}
+                        <td style={{ padding: '3px 5px', fontWeight: '900', color: '#dc2626', background: '#fff1f2' }}>
+                          {row.totTarget.toLocaleString('pt-BR')}
+                        </td>
+                        <td style={{ padding: '3px 5px', fontWeight: '700', color: '#0369a1', background: '#f0f9ff' }}>
+                          {row.totBase.toLocaleString('pt-BR')}
+                        </td>
+                        <td style={{ padding: '2px 4px' }}>
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '2px', padding: '1px 5px', borderRadius: '3px', fontSize: '0.58rem', fontWeight: '800', ...badge.style }}>
+                            <BadgeIcon size={9} /> {badge.text}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+                <tfoot>
+                  <tr style={{ background: '#f8fafc', fontWeight: '900', borderTop: '2px solid #cbd5e1' }}>
+                    <td style={{ padding: '4px 6px', textAlign: 'left', color: '#0f172a' }}>
+                      TOTAL CONSOLIDADO
+                    </td>
+                    {selectedMonths.map(mIdx => {
+                      const mName = ALL_MONTH_NAMES[mIdx];
+                      const sumMonth = zoneMonthlyFiltered.reduce((acc, r) => acc + (r.monthsVals[mName] || 0), 0);
+                      return (
+                        <td key={mIdx} style={{ padding: '4px 3px', color: '#0f172a' }}>
+                          {sumMonth.toLocaleString('pt-BR')}
+                        </td>
+                      );
+                    })}
+                    {(() => {
+                      const grandTarget = zoneMonthlyFiltered.reduce((acc, r) => acc + r.totTarget, 0);
+                      const grandBase = zoneMonthlyFiltered.reduce((acc, r) => acc + r.totBase, 0);
+                      const grandBadge = getComparisonBadge(grandBase, grandTarget, true);
+                      const GrandIcon = grandBadge.icon;
+                      return (
+                        <>
+                          <td style={{ padding: '4px 5px', color: '#dc2626', background: '#fee2e2' }}>
+                            {grandTarget.toLocaleString('pt-BR')}
+                          </td>
+                          <td style={{ padding: '4px 5px', color: '#0369a1', background: '#e0f2fe' }}>
+                            {grandBase.toLocaleString('pt-BR')}
+                          </td>
+                          <td style={{ padding: '3px 4px' }}>
+                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '2px', padding: '1px 5px', borderRadius: '3px', fontSize: '0.58rem', fontWeight: '800', ...grandBadge.style }}>
+                              <GrandIcon size={9} /> {grandBadge.text}
+                            </span>
+                          </td>
+                        </>
+                      );
+                    })()}
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </section>
+        )}
+
+        {/* 5. MÓDULO: COMPARATIVO POR RANK (CICOM'S) */}
+        {includeCicomRank && (
+          <section style={{ marginBottom: '1.2rem', pageBreakInside: 'avoid' }}>
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              borderBottom: '1.5px solid #e2e8f0',
+              paddingBottom: '3px',
+              marginBottom: '0.45rem',
+              flexWrap: 'wrap',
+              gap: '6px'
+            }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <Trophy size={15} color="#d97706" />
+                <h3 style={{ fontSize: '0.76rem', fontWeight: '800', color: '#0f172a', margin: 0, textTransform: 'uppercase' }}>
+                  5. Comparativo por Rank (Cicom's) • {cicomRankScope === 'LESTE' ? 'Zona Leste' : 'Capital Manaus'}
+                </h3>
+              </div>
+
+              <div className="no-print" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                <button
+                  type="button"
+                  onClick={() => setCicomRankScope('LESTE')}
+                  style={{
+                    padding: '2px 8px',
+                    fontSize: '0.60rem',
+                    fontWeight: '700',
+                    borderRadius: '4px',
+                    border: 'none',
+                    cursor: 'pointer',
+                    background: cicomRankScope === 'LESTE' ? '#d97706' : '#f1f5f9',
+                    color: cicomRankScope === 'LESTE' ? '#fff' : '#64748b'
+                  }}
+                >
+                  Zona Leste (8 Cicom's)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCicomRankScope('TODAS')}
+                  style={{
+                    padding: '2px 8px',
+                    fontSize: '0.60rem',
+                    fontWeight: '700',
+                    borderRadius: '4px',
+                    border: 'none',
+                    cursor: 'pointer',
+                    background: cicomRankScope === 'TODAS' ? '#d97706' : '#f1f5f9',
+                    color: cicomRankScope === 'TODAS' ? '#fff' : '#64748b'
+                  }}
+                >
+                  Todas as Zonas (30 Cicom's)
+                </button>
+              </div>
+            </div>
+
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'center', fontSize: '0.64rem' }}>
+                <thead>
+                  <tr style={{ background: '#f1f5f9', color: '#0f172a', fontWeight: '800', textTransform: 'uppercase', borderBottom: '1.5px solid #cbd5e1' }}>
+                    <th style={{ padding: '4px 6px', width: '45px' }}>POS</th>
+                    <th style={{ padding: '4px 6px', textAlign: 'left' }}>COMPANHIA (CICOM / DIP)</th>
+                    <th style={{ padding: '4px 5px' }}>ZONA</th>
+                    <th style={{ padding: '4px 5px', background: '#e0f2fe' }}>{baseYear}</th>
+                    <th style={{ padding: '4px 5px', background: '#fee2e2', color: '#dc2626', fontWeight: '900' }}>{targetYear}</th>
+                    <th style={{ padding: '4px 5px' }}>DIFERENÇA</th>
+                    <th style={{ padding: '4px 6px' }}>VARIAÇÃO %</th>
+                    <th style={{ padding: '4px 6px' }}>AVALIAÇÃO OPERACIONAL</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rankedCicoms.map((c, idx) => {
+                    const badge = getComparisonBadge(c.totBase, c.totTarget, true);
+                    const BadgeIcon = badge.icon;
+                    const posLabel = idx === 0 ? '🥇 1º' : idx === 1 ? '🥈 2º' : idx === 2 ? '🥉 3º' : `${idx + 1}º`;
+                    const isTop3 = idx < 3;
+
+                    let statusText = 'REDUÇÃO';
+                    let statusBg = '#dcfce7';
+                    let statusColor = '#15803d';
+
+                    if (c.diff > 0) {
+                      statusText = 'AUMENTO';
+                      statusBg = '#fee2e2';
+                      statusColor = '#b91c1c';
+                    } else if (c.diff === 0) {
+                      statusText = 'ESTÁVEL';
+                      statusBg = '#f1f5f9';
+                      statusColor = '#64748b';
+                    } else if (Math.abs(c.varPct) >= 50) {
+                      statusText = 'QUEDA EXPRESSIVA';
+                      statusBg = '#dcfce7';
+                      statusColor = '#166534';
+                    } else if (Math.abs(c.varPct) >= 20) {
+                      statusText = 'QUEDA SIGNIFICATIVA';
+                      statusBg = '#ecfdf5';
+                      statusColor = '#059669';
+                    }
+
+                    return (
+                      <tr
+                        key={c.dip}
+                        style={{
+                          borderBottom: '1px solid #e2e8f0',
+                          background: isTop3 ? 'rgba(254, 243, 199, 0.25)' : (idx % 2 === 0 ? '#ffffff' : '#f8fafc')
+                        }}
+                      >
+                        <td style={{ padding: '3px 4px', fontWeight: isTop3 ? '900' : '700', fontSize: isTop3 ? '0.70rem' : '0.62rem', color: isTop3 ? '#b45309' : '#475569' }}>
+                          {posLabel}
+                        </td>
+                        <td style={{ padding: '3px 6px', textAlign: 'left', fontWeight: '800', color: '#0f172a' }}>
+                          {c.cicom}
+                          <span style={{ fontSize: '0.55rem', color: '#64748b', marginLeft: '5px', fontWeight: '600' }}>
+                            ({c.dip})
+                          </span>
+                        </td>
+                        <td style={{ padding: '3px 5px', fontSize: '0.60rem', fontWeight: '700', color: '#475569' }}>
+                          {c.zona}
+                        </td>
+                        <td style={{ padding: '3px 5px', color: '#0369a1', background: '#f0f9ff', fontWeight: '700' }}>
+                          {c.totBase.toLocaleString('pt-BR')}
+                        </td>
+                        <td style={{ padding: '3px 5px', fontWeight: '900', color: '#dc2626', background: '#fff1f2' }}>
+                          {c.totTarget.toLocaleString('pt-BR')}
+                        </td>
+                        <td style={{ padding: '3px 5px', fontWeight: '800', color: c.diff <= 0 ? '#059669' : '#dc2626' }}>
+                          {c.diff > 0 ? `+${c.diff}` : c.diff}
+                        </td>
+                        <td style={{ padding: '2px 4px' }}>
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '2px', padding: '1px 5px', borderRadius: '3px', fontSize: '0.58rem', fontWeight: '800', ...badge.style }}>
+                            <BadgeIcon size={9} /> {badge.text}
+                          </span>
+                        </td>
+                        <td style={{ padding: '2px 5px' }}>
+                          <span style={{
+                            fontSize: '0.54rem',
+                            fontWeight: '800',
+                            padding: '1px 5px',
+                            borderRadius: '3px',
+                            background: statusBg,
+                            color: statusColor,
+                            letterSpacing: '0.2px'
+                          }}>
+                            {statusText}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+                <tfoot>
+                  <tr style={{ background: '#f8fafc', fontWeight: '900', borderTop: '2px solid #cbd5e1' }}>
+                    <td colSpan={3} style={{ padding: '4px 6px', textAlign: 'left', color: '#0f172a' }}>
+                      TOTAL CONSOLIDADO ({rankedCicoms.length} CICOM'S)
+                    </td>
+                    {(() => {
+                      const totalBaseRank = rankedCicoms.reduce((acc, c) => acc + c.totBase, 0);
+                      const totalTargetRank = rankedCicoms.reduce((acc, c) => acc + c.totTarget, 0);
+                      const totalDiffRank = totalTargetRank - totalBaseRank;
+                      const badgeRank = getComparisonBadge(totalBaseRank, totalTargetRank, true);
+                      const BadgeIconRank = badgeRank.icon;
+                      return (
+                        <>
+                          <td style={{ padding: '4px 5px', color: '#0369a1', background: '#e0f2fe' }}>
+                            {totalBaseRank.toLocaleString('pt-BR')}
+                          </td>
+                          <td style={{ padding: '4px 5px', color: '#dc2626', background: '#fee2e2' }}>
+                            {totalTargetRank.toLocaleString('pt-BR')}
+                          </td>
+                          <td style={{ padding: '4px 5px', color: totalDiffRank <= 0 ? '#059669' : '#dc2626' }}>
+                            {totalDiffRank > 0 ? `+${totalDiffRank}` : totalDiffRank}
+                          </td>
+                          <td style={{ padding: '3px 4px' }}>
+                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '2px', padding: '1px 5px', borderRadius: '3px', fontSize: '0.58rem', fontWeight: '800', ...badgeRank.style }}>
+                              <BadgeIconRank size={9} /> {badgeRank.text}
+                            </span>
+                          </td>
+                          <td style={{ padding: '3px 5px', fontSize: '0.56rem', color: '#64748b' }}>
+                            {cicomRankScope === 'LESTE' ? '8 CICOMs / BTL LESTE' : '30 CICOMs / CAPITAL'}
+                          </td>
+                        </>
+                      );
+                    })()}
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </section>
+        )}
+
+        {/* 6. PARECER / DESPACHO DO COMANDO */}
         {includeNotes && (
           <section style={{
             marginTop: '0.8rem',
@@ -1240,7 +1794,7 @@ const Reports = () => {
             pageBreakInside: 'avoid'
           }}>
             <h4 style={{ fontSize: '0.70rem', fontWeight: '800', textTransform: 'uppercase', color: '#0f172a', margin: '0 0 3px 0' }}>
-              4. Parecer Técnico-Operacional do Comando
+              6. Parecer Técnico-Operacional do Comando
             </h4>
             <textarea
               value={commandNotes}
