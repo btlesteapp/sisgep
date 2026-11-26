@@ -1,0 +1,2582 @@
+[
+  {
+    "dip": "1º DIP",
+    "zona": "SUL",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 22,
+        "v2022": 20,
+        "v2023": 13,
+        "v2024": 11,
+        "v2025": 7,
+        "v2026": 3,
+        "comp": "-4 REGISTROS"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 0,
+        "v2022": 0,
+        "v2023": 0,
+        "v2024": 0,
+        "v2025": 0,
+        "v2026": 0,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 42,
+        "v2022": 24,
+        "v2023": 19,
+        "v2024": 17,
+        "v2025": 11,
+        "v2026": 3,
+        "comp": "-8 REGISTROS"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 58,
+        "v2022": 55,
+        "v2023": 30,
+        "v2024": 42,
+        "v2025": 31,
+        "v2026": 22,
+        "comp": "-9 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 13,
+        "v2022": 13,
+        "v2023": 6,
+        "v2024": 6,
+        "v2025": 1,
+        "v2026": 7,
+        "comp": "+6 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 648,
+        "v2022": 579,
+        "v2023": 602,
+        "v2024": 420,
+        "v2025": 302,
+        "v2026": 174,
+        "comp": "-42%"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 77,
+        "v2022": 66,
+        "v2023": 35,
+        "v2024": 23,
+        "v2025": 6,
+        "v2026": 1,
+        "comp": "-5 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 104,
+        "v2022": 63,
+        "v2023": 73,
+        "v2024": 36,
+        "v2025": 20,
+        "v2026": 14,
+        "comp": "-6 REGISTROS"
+      }
+    ]
+  },
+  {
+    "dip": "2º DIP",
+    "zona": "SUL",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 13,
+        "v2022": 14,
+        "v2023": 29,
+        "v2024": 13,
+        "v2025": 6,
+        "v2026": 10,
+        "comp": "+4 REGISTROS"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 0,
+        "v2022": 0,
+        "v2023": 1,
+        "v2024": 0,
+        "v2025": 1,
+        "v2026": 0,
+        "comp": "-1 REGISTRO"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 7,
+        "v2022": 5,
+        "v2023": 4,
+        "v2024": 2,
+        "v2025": 5,
+        "v2026": 3,
+        "comp": "-2 REGISTROS"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 12,
+        "v2022": 19,
+        "v2023": 9,
+        "v2024": 8,
+        "v2025": 17,
+        "v2026": 13,
+        "comp": "-4 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 4,
+        "v2022": 8,
+        "v2023": 2,
+        "v2024": 5,
+        "v2025": 3,
+        "v2026": 2,
+        "comp": "-1 REGISTRO"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 244,
+        "v2022": 202,
+        "v2023": 211,
+        "v2024": 238,
+        "v2025": 167,
+        "v2026": 105,
+        "comp": "-37%"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 2,
+        "v2022": 13,
+        "v2023": 3,
+        "v2024": 2,
+        "v2025": 0,
+        "v2026": 3,
+        "comp": "+3 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 19,
+        "v2022": 10,
+        "v2023": 14,
+        "v2024": 13,
+        "v2025": 5,
+        "v2026": 3,
+        "comp": "-2 REGISTROS"
+      }
+    ]
+  },
+  {
+    "dip": "3º DIP",
+    "zona": "SUL",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 21,
+        "v2022": 37,
+        "v2023": 26,
+        "v2024": 14,
+        "v2025": 12,
+        "v2026": 5,
+        "comp": "-7 REGISTROS"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 2,
+        "v2022": 2,
+        "v2023": 2,
+        "v2024": 0,
+        "v2025": 0,
+        "v2026": 0,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 63,
+        "v2022": 33,
+        "v2023": 30,
+        "v2024": 11,
+        "v2025": 12,
+        "v2026": 8,
+        "comp": "-4 REGISTROS"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 51,
+        "v2022": 65,
+        "v2023": 48,
+        "v2024": 66,
+        "v2025": 59,
+        "v2026": 42,
+        "comp": "-29%"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 44,
+        "v2022": 20,
+        "v2023": 14,
+        "v2024": 11,
+        "v2025": 10,
+        "v2026": 6,
+        "comp": "-4 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 958,
+        "v2022": 856,
+        "v2023": 1014,
+        "v2024": 706,
+        "v2025": 530,
+        "v2026": 291,
+        "comp": "-45%"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 47,
+        "v2022": 167,
+        "v2023": 138,
+        "v2024": 62,
+        "v2025": 21,
+        "v2026": 8,
+        "comp": "-13 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 81,
+        "v2022": 49,
+        "v2023": 42,
+        "v2024": 26,
+        "v2025": 29,
+        "v2026": 10,
+        "comp": "-19 REGISTROS"
+      }
+    ]
+  },
+  {
+    "dip": "7º DIP",
+    "zona": "SUL",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 12,
+        "v2022": 8,
+        "v2023": 6,
+        "v2024": 6,
+        "v2025": 6,
+        "v2026": 10,
+        "comp": "+4 REGISTROS"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 0,
+        "v2022": 0,
+        "v2023": 0,
+        "v2024": 0,
+        "v2025": 0,
+        "v2026": 0,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 30,
+        "v2022": 16,
+        "v2023": 18,
+        "v2024": 11,
+        "v2025": 7,
+        "v2026": 9,
+        "comp": "+2 REGISTROS"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 39,
+        "v2022": 36,
+        "v2023": 25,
+        "v2024": 47,
+        "v2025": 53,
+        "v2026": 38,
+        "comp": "-28%"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 11,
+        "v2022": 3,
+        "v2023": 5,
+        "v2024": 4,
+        "v2025": 2,
+        "v2026": 3,
+        "comp": "+1 REGISTRO"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 512,
+        "v2022": 422,
+        "v2023": 446,
+        "v2024": 361,
+        "v2025": 279,
+        "v2026": 170,
+        "comp": "-39%"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 27,
+        "v2022": 60,
+        "v2023": 42,
+        "v2024": 21,
+        "v2025": 6,
+        "v2026": 2,
+        "comp": "-4 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 26,
+        "v2022": 28,
+        "v2023": 34,
+        "v2024": 15,
+        "v2025": 23,
+        "v2026": 13,
+        "comp": "-10 REGISTROS"
+      }
+    ]
+  },
+  {
+    "dip": "24º DIP",
+    "zona": "SUL",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 47,
+        "v2022": 46,
+        "v2023": 49,
+        "v2024": 30,
+        "v2025": 12,
+        "v2026": 14,
+        "comp": "+2 REGISTROS"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 1,
+        "v2022": 0,
+        "v2023": 1,
+        "v2024": 0,
+        "v2025": 0,
+        "v2026": 1,
+        "comp": "+1 REGISTRO"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 39,
+        "v2022": 25,
+        "v2023": 21,
+        "v2024": 19,
+        "v2025": 10,
+        "v2026": 8,
+        "comp": "-2 REGISTROS"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 79,
+        "v2022": 118,
+        "v2023": 43,
+        "v2024": 76,
+        "v2025": 82,
+        "v2026": 55,
+        "comp": "-33%"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 11,
+        "v2022": 7,
+        "v2023": 8,
+        "v2024": 1,
+        "v2025": 4,
+        "v2026": 5,
+        "comp": "+1 REGISTRO"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 1046,
+        "v2022": 1002,
+        "v2023": 987,
+        "v2024": 935,
+        "v2025": 706,
+        "v2026": 551,
+        "comp": "-22%"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 113,
+        "v2022": 121,
+        "v2023": 58,
+        "v2024": 105,
+        "v2025": 13,
+        "v2026": 35,
+        "comp": "+22 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 98,
+        "v2022": 84,
+        "v2023": 66,
+        "v2024": 56,
+        "v2025": 29,
+        "v2026": 30,
+        "comp": "+1 REGISTRO"
+      }
+    ]
+  },
+  {
+    "dip": "6º DIP",
+    "zona": "NORTE",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 18,
+        "v2022": 42,
+        "v2023": 23,
+        "v2024": 23,
+        "v2025": 13,
+        "v2026": 12,
+        "comp": "-1 REGISTRO"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 5,
+        "v2022": 5,
+        "v2023": 0,
+        "v2024": 2,
+        "v2025": 0,
+        "v2026": 0,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 210,
+        "v2022": 134,
+        "v2023": 95,
+        "v2024": 74,
+        "v2025": 36,
+        "v2026": 26,
+        "comp": "-10 REGISTROS"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 139,
+        "v2022": 117,
+        "v2023": 95,
+        "v2024": 115,
+        "v2025": 87,
+        "v2026": 82,
+        "comp": "-6%"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 72,
+        "v2022": 47,
+        "v2023": 30,
+        "v2024": 22,
+        "v2025": 10,
+        "v2026": 11,
+        "comp": "+1 REGISTRO"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 2061,
+        "v2022": 1703,
+        "v2023": 1877,
+        "v2024": 1494,
+        "v2025": 929,
+        "v2026": 706,
+        "comp": "-24%"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 110,
+        "v2022": 191,
+        "v2023": 91,
+        "v2024": 50,
+        "v2025": 37,
+        "v2026": 11,
+        "comp": "-26 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 162,
+        "v2022": 126,
+        "v2023": 109,
+        "v2024": 66,
+        "v2025": 43,
+        "v2026": 21,
+        "comp": "-22 REGISTROS"
+      }
+    ]
+  },
+  {
+    "dip": "13º DIP",
+    "zona": "NORTE",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 59,
+        "v2022": 50,
+        "v2023": 43,
+        "v2024": 36,
+        "v2025": 9,
+        "v2026": 6,
+        "comp": "-3 REGISTROS"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 1,
+        "v2022": 3,
+        "v2023": 1,
+        "v2024": 1,
+        "v2025": 1,
+        "v2026": 0,
+        "comp": "-1 REGISTRO"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 123,
+        "v2022": 70,
+        "v2023": 54,
+        "v2024": 27,
+        "v2025": 20,
+        "v2026": 13,
+        "comp": "-7 REGISTROS"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 58,
+        "v2022": 52,
+        "v2023": 35,
+        "v2024": 45,
+        "v2025": 41,
+        "v2026": 42,
+        "comp": "2%"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 60,
+        "v2022": 38,
+        "v2023": 39,
+        "v2024": 20,
+        "v2025": 12,
+        "v2026": 10,
+        "comp": "-2 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 1126,
+        "v2022": 908,
+        "v2023": 967,
+        "v2024": 779,
+        "v2025": 545,
+        "v2026": 389,
+        "comp": "-29%"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 136,
+        "v2022": 76,
+        "v2023": 44,
+        "v2024": 24,
+        "v2025": 9,
+        "v2026": 9,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 80,
+        "v2022": 84,
+        "v2023": 53,
+        "v2024": 20,
+        "v2025": 19,
+        "v2026": 18,
+        "comp": "-1 REGISTRO"
+      }
+    ]
+  },
+  {
+    "dip": "15º DIP",
+    "zona": "NORTE",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 12,
+        "v2022": 19,
+        "v2023": 21,
+        "v2024": 16,
+        "v2025": 6,
+        "v2026": 4,
+        "comp": "-2 REGISTROS"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 0,
+        "v2022": 1,
+        "v2023": 1,
+        "v2024": 0,
+        "v2025": 0,
+        "v2026": 0,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 70,
+        "v2022": 43,
+        "v2023": 28,
+        "v2024": 30,
+        "v2025": 17,
+        "v2026": 16,
+        "comp": "-1 REGISTRO"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 52,
+        "v2022": 33,
+        "v2023": 43,
+        "v2024": 25,
+        "v2025": 24,
+        "v2026": 19,
+        "comp": "-5 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 34,
+        "v2022": 16,
+        "v2023": 13,
+        "v2024": 15,
+        "v2025": 6,
+        "v2026": 5,
+        "comp": "-1 REGISTRO"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 634,
+        "v2022": 528,
+        "v2023": 626,
+        "v2024": 635,
+        "v2025": 578,
+        "v2026": 369,
+        "comp": "-36%"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 29,
+        "v2022": 50,
+        "v2023": 23,
+        "v2024": 19,
+        "v2025": 12,
+        "v2026": 18,
+        "comp": "+6 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 52,
+        "v2022": 37,
+        "v2023": 34,
+        "v2024": 26,
+        "v2025": 15,
+        "v2026": 21,
+        "comp": "+6 REGISTROS"
+      }
+    ]
+  },
+  {
+    "dip": "18º DIP",
+    "zona": "NORTE",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 32,
+        "v2022": 34,
+        "v2023": 35,
+        "v2024": 28,
+        "v2025": 17,
+        "v2026": 23,
+        "comp": "+6 REGISTROS"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 0,
+        "v2022": 1,
+        "v2023": 0,
+        "v2024": 1,
+        "v2025": 0,
+        "v2026": 3,
+        "comp": "+3 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 112,
+        "v2022": 79,
+        "v2023": 62,
+        "v2024": 35,
+        "v2025": 35,
+        "v2026": 16,
+        "comp": "-19 REGISTROS"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 81,
+        "v2022": 60,
+        "v2023": 95,
+        "v2024": 67,
+        "v2025": 50,
+        "v2026": 28,
+        "comp": "-44%"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 68,
+        "v2022": 43,
+        "v2023": 24,
+        "v2024": 19,
+        "v2025": 13,
+        "v2026": 3,
+        "comp": "-10 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 1216,
+        "v2022": 1028,
+        "v2023": 1185,
+        "v2024": 931,
+        "v2025": 632,
+        "v2026": 412,
+        "comp": "-35%"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 167,
+        "v2022": 80,
+        "v2023": 32,
+        "v2024": 36,
+        "v2025": 26,
+        "v2026": 5,
+        "comp": "-21 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 122,
+        "v2022": 59,
+        "v2023": 54,
+        "v2024": 43,
+        "v2025": 33,
+        "v2026": 17,
+        "comp": "-16 REGISTROS"
+      }
+    ]
+  },
+  {
+    "dip": "26º DIP",
+    "zona": "NORTE",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 39,
+        "v2022": 40,
+        "v2023": 48,
+        "v2024": 42,
+        "v2025": 27,
+        "v2026": 8,
+        "comp": "-19 REGISTROS"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 0,
+        "v2022": 1,
+        "v2023": 1,
+        "v2024": 1,
+        "v2025": 1,
+        "v2026": 0,
+        "comp": "-1 REGISTRO"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 91,
+        "v2022": 83,
+        "v2023": 36,
+        "v2024": 57,
+        "v2025": 34,
+        "v2026": 16,
+        "comp": "-18 REGISTROS"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 114,
+        "v2022": 87,
+        "v2023": 63,
+        "v2024": 63,
+        "v2025": 56,
+        "v2026": 45,
+        "comp": "-20%"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 51,
+        "v2022": 34,
+        "v2023": 19,
+        "v2024": 14,
+        "v2025": 21,
+        "v2026": 12,
+        "comp": "-9 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 1096,
+        "v2022": 856,
+        "v2023": 946,
+        "v2024": 826,
+        "v2025": 683,
+        "v2026": 413,
+        "comp": "-40%"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 64,
+        "v2022": 59,
+        "v2023": 39,
+        "v2024": 21,
+        "v2025": 21,
+        "v2026": 5,
+        "comp": "-16 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 56,
+        "v2022": 47,
+        "v2023": 49,
+        "v2024": 24,
+        "v2025": 20,
+        "v2026": 17,
+        "comp": "-3 REGISTROS"
+      }
+    ]
+  },
+  {
+    "dip": "27º DIP",
+    "zona": "NORTE",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 51,
+        "v2022": 39,
+        "v2023": 66,
+        "v2024": 45,
+        "v2025": 20,
+        "v2026": 11,
+        "comp": "-9 REGISTROS"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 6,
+        "v2022": 1,
+        "v2023": 1,
+        "v2024": 1,
+        "v2025": 0,
+        "v2026": 0,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 132,
+        "v2022": 63,
+        "v2023": 60,
+        "v2024": 34,
+        "v2025": 33,
+        "v2026": 9,
+        "comp": "-24 REGISTROS"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 78,
+        "v2022": 51,
+        "v2023": 42,
+        "v2024": 51,
+        "v2025": 56,
+        "v2026": 46,
+        "comp": "-18%"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 58,
+        "v2022": 27,
+        "v2023": 31,
+        "v2024": 16,
+        "v2025": 8,
+        "v2026": 8,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 1348,
+        "v2022": 915,
+        "v2023": 1054,
+        "v2024": 1003,
+        "v2025": 839,
+        "v2026": 448,
+        "comp": "-47%"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 34,
+        "v2022": 23,
+        "v2023": 23,
+        "v2024": 13,
+        "v2025": 4,
+        "v2026": 2,
+        "comp": "-2 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 103,
+        "v2022": 59,
+        "v2023": 57,
+        "v2024": 26,
+        "v2025": 28,
+        "v2026": 15,
+        "comp": "-13 REGISTROS"
+      }
+    ]
+  },
+  {
+    "dip": "4º DIP",
+    "zona": "LESTE",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 23,
+        "v2022": 16,
+        "v2023": 11,
+        "v2024": 12,
+        "v2025": 6,
+        "v2026": 8,
+        "comp": "+2 REGISTROS"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 1,
+        "v2022": 0,
+        "v2023": 0,
+        "v2024": 0,
+        "v2025": 0,
+        "v2026": 0,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 77,
+        "v2022": 23,
+        "v2023": 32,
+        "v2024": 38,
+        "v2025": 8,
+        "v2026": 8,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 41,
+        "v2022": 23,
+        "v2023": 17,
+        "v2024": 18,
+        "v2025": 25,
+        "v2026": 26,
+        "comp": "+1 REGISTRO"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 51,
+        "v2022": 13,
+        "v2023": 12,
+        "v2024": 6,
+        "v2025": 4,
+        "v2026": 4,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 682,
+        "v2022": 449,
+        "v2023": 589,
+        "v2024": 560,
+        "v2025": 306,
+        "v2026": 232,
+        "comp": "-24%"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 11,
+        "v2022": 2,
+        "v2023": 3,
+        "v2024": 13,
+        "v2025": 1,
+        "v2026": 0,
+        "comp": "-1 REGISTRO"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 48,
+        "v2022": 24,
+        "v2023": 27,
+        "v2024": 11,
+        "v2025": 11,
+        "v2026": 8,
+        "comp": "-3 REGISTROS"
+      }
+    ]
+  },
+  {
+    "dip": "9º DIP",
+    "zona": "LESTE",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 23,
+        "v2022": 15,
+        "v2023": 21,
+        "v2024": 18,
+        "v2025": 13,
+        "v2026": 3,
+        "comp": "-10 REGISTROS"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 2,
+        "v2022": 0,
+        "v2023": 0,
+        "v2024": 0,
+        "v2025": 0,
+        "v2026": 1,
+        "comp": "+1 REGISTRO"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 101,
+        "v2022": 58,
+        "v2023": 52,
+        "v2024": 19,
+        "v2025": 27,
+        "v2026": 12,
+        "comp": "-15 REGISTROS"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 72,
+        "v2022": 86,
+        "v2023": 51,
+        "v2024": 58,
+        "v2025": 69,
+        "v2026": 46,
+        "comp": "-33%"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 55,
+        "v2022": 12,
+        "v2023": 14,
+        "v2024": 11,
+        "v2025": 5,
+        "v2026": 3,
+        "comp": "-2 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 1199,
+        "v2022": 933,
+        "v2023": 1005,
+        "v2024": 867,
+        "v2025": 508,
+        "v2026": 377,
+        "comp": "-26%"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 28,
+        "v2022": 65,
+        "v2023": 50,
+        "v2024": 17,
+        "v2025": 6,
+        "v2026": 0,
+        "comp": "-6 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 123,
+        "v2022": 63,
+        "v2023": 44,
+        "v2024": 22,
+        "v2025": 19,
+        "v2026": 14,
+        "comp": "-5 REGISTROS"
+      }
+    ]
+  },
+  {
+    "dip": "11º DIP",
+    "zona": "LESTE",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 22,
+        "v2022": 14,
+        "v2023": 13,
+        "v2024": 8,
+        "v2025": 8,
+        "v2026": 4,
+        "comp": "-4 REGISTROS"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 0,
+        "v2022": 3,
+        "v2023": 1,
+        "v2024": 0,
+        "v2025": 0,
+        "v2026": 0,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 39,
+        "v2022": 24,
+        "v2023": 29,
+        "v2024": 5,
+        "v2025": 10,
+        "v2026": 3,
+        "comp": "-7 REGISTROS"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 28,
+        "v2022": 58,
+        "v2023": 39,
+        "v2024": 29,
+        "v2025": 41,
+        "v2026": 28,
+        "comp": "-13 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 12,
+        "v2022": 20,
+        "v2023": 11,
+        "v2024": 3,
+        "v2025": 6,
+        "v2026": 0,
+        "comp": "-6 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 544,
+        "v2022": 454,
+        "v2023": 529,
+        "v2024": 458,
+        "v2025": 343,
+        "v2026": 190,
+        "comp": "-45%"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 16,
+        "v2022": 51,
+        "v2023": 57,
+        "v2024": 28,
+        "v2025": 6,
+        "v2026": 2,
+        "comp": "-4 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 48,
+        "v2022": 23,
+        "v2023": 24,
+        "v2024": 23,
+        "v2025": 10,
+        "v2026": 5,
+        "comp": "-5 REGISTROS"
+      }
+    ]
+  },
+  {
+    "dip": "14º DIP",
+    "zona": "LESTE",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 42,
+        "v2022": 19,
+        "v2023": 15,
+        "v2024": 11,
+        "v2025": 5,
+        "v2026": 7,
+        "comp": "+2 REGISTROS"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 1,
+        "v2022": 1,
+        "v2023": 0,
+        "v2024": 1,
+        "v2025": 1,
+        "v2026": 0,
+        "comp": "-1 REGISTRO"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 88,
+        "v2022": 55,
+        "v2023": 46,
+        "v2024": 16,
+        "v2025": 18,
+        "v2026": 9,
+        "comp": "-9 REGISTROS"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 36,
+        "v2022": 38,
+        "v2023": 33,
+        "v2024": 27,
+        "v2025": 41,
+        "v2026": 27,
+        "comp": "-14 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 57,
+        "v2022": 30,
+        "v2023": 23,
+        "v2024": 11,
+        "v2025": 4,
+        "v2026": 4,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 1087,
+        "v2022": 929,
+        "v2023": 951,
+        "v2024": 654,
+        "v2025": 536,
+        "v2026": 340,
+        "comp": "-37%"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 57,
+        "v2022": 55,
+        "v2023": 64,
+        "v2024": 12,
+        "v2025": 4,
+        "v2026": 0,
+        "comp": "-4 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 98,
+        "v2022": 62,
+        "v2023": 43,
+        "v2024": 18,
+        "v2025": 21,
+        "v2026": 8,
+        "comp": "-13 REGISTROS"
+      }
+    ]
+  },
+  {
+    "dip": "25º DIP",
+    "zona": "LESTE",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 19,
+        "v2022": 13,
+        "v2023": 11,
+        "v2024": 9,
+        "v2025": 1,
+        "v2026": 11,
+        "comp": "+10 REGISTROS"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 5,
+        "v2022": 2,
+        "v2023": 1,
+        "v2024": 0,
+        "v2025": 0,
+        "v2026": 0,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 44,
+        "v2022": 24,
+        "v2023": 30,
+        "v2024": 11,
+        "v2025": 8,
+        "v2026": 5,
+        "comp": "-3 REGISTROS"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 28,
+        "v2022": 32,
+        "v2023": 33,
+        "v2024": 22,
+        "v2025": 21,
+        "v2026": 15,
+        "comp": "-6 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 42,
+        "v2022": 22,
+        "v2023": 11,
+        "v2024": 11,
+        "v2025": 3,
+        "v2026": 4,
+        "comp": "+1 REGISTRO"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 740,
+        "v2022": 703,
+        "v2023": 691,
+        "v2024": 546,
+        "v2025": 379,
+        "v2026": 304,
+        "comp": "-20%"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 18,
+        "v2022": 20,
+        "v2023": 13,
+        "v2024": 11,
+        "v2025": 0,
+        "v2026": 2,
+        "comp": "+2 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 55,
+        "v2022": 35,
+        "v2023": 27,
+        "v2024": 17,
+        "v2025": 14,
+        "v2026": 12,
+        "comp": "-2 REGISTROS"
+      }
+    ]
+  },
+  {
+    "dip": "28º DIP",
+    "zona": "LESTE",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 8,
+        "v2022": 10,
+        "v2023": 12,
+        "v2024": 3,
+        "v2025": 4,
+        "v2026": 3,
+        "comp": "-1 REGISTRO"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 1,
+        "v2022": 1,
+        "v2023": 0,
+        "v2024": 0,
+        "v2025": 0,
+        "v2026": 0,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 9,
+        "v2022": 4,
+        "v2023": 3,
+        "v2024": 1,
+        "v2025": 4,
+        "v2026": 1,
+        "comp": "-3 REGISTROS"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 7,
+        "v2022": 6,
+        "v2023": 5,
+        "v2024": 6,
+        "v2025": 4,
+        "v2026": 1,
+        "comp": "-3 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 8,
+        "v2022": 7,
+        "v2023": 0,
+        "v2024": 0,
+        "v2025": 2,
+        "v2026": 0,
+        "comp": "-2 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 62,
+        "v2022": 39,
+        "v2023": 35,
+        "v2024": 28,
+        "v2025": 40,
+        "v2026": 18,
+        "comp": "-22 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 5,
+        "v2022": 4,
+        "v2023": 1,
+        "v2024": 0,
+        "v2025": 0,
+        "v2026": 0,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 8,
+        "v2022": 2,
+        "v2023": 1,
+        "v2024": 2,
+        "v2025": 1,
+        "v2026": 3,
+        "comp": "+2 REGISTROS"
+      }
+    ]
+  },
+  {
+    "dip": "29º DIP",
+    "zona": "LESTE",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 9,
+        "v2022": 6,
+        "v2023": 1,
+        "v2024": 4,
+        "v2025": 2,
+        "v2026": 1,
+        "comp": "-1 REGISTRO"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 0,
+        "v2022": 1,
+        "v2023": 0,
+        "v2024": 0,
+        "v2025": 0,
+        "v2026": 0,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 0,
+        "v2022": 3,
+        "v2023": 1,
+        "v2024": 0,
+        "v2025": 3,
+        "v2026": 1,
+        "comp": "-2 REGISTROS"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 10,
+        "v2022": 13,
+        "v2023": 7,
+        "v2024": 5,
+        "v2025": 7,
+        "v2026": 3,
+        "comp": "-4 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 1,
+        "v2022": 2,
+        "v2023": 0,
+        "v2024": 0,
+        "v2025": 0,
+        "v2026": 0,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 33,
+        "v2022": 31,
+        "v2023": 32,
+        "v2024": 27,
+        "v2025": 40,
+        "v2026": 13,
+        "comp": "-27 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 1,
+        "v2022": 4,
+        "v2023": 0,
+        "v2024": 0,
+        "v2025": 0,
+        "v2026": 0,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 1,
+        "v2022": 1,
+        "v2023": 3,
+        "v2024": 3,
+        "v2025": 0,
+        "v2026": 0,
+        "comp": "NEUTRO"
+      }
+    ]
+  },
+  {
+    "dip": "30º DIP",
+    "zona": "LESTE",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 124,
+        "v2022": 99,
+        "v2023": 82,
+        "v2024": 93,
+        "v2025": 38,
+        "v2026": 22,
+        "comp": "-16 REGISTROS"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 2,
+        "v2022": 3,
+        "v2023": 4,
+        "v2024": 1,
+        "v2025": 1,
+        "v2026": 1,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 114,
+        "v2022": 88,
+        "v2023": 73,
+        "v2024": 73,
+        "v2025": 41,
+        "v2026": 19,
+        "comp": "-22 REGISTROS"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 87,
+        "v2022": 124,
+        "v2023": 75,
+        "v2024": 81,
+        "v2025": 64,
+        "v2026": 54,
+        "comp": "-16%"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 76,
+        "v2022": 44,
+        "v2023": 34,
+        "v2024": 51,
+        "v2025": 19,
+        "v2026": 5,
+        "comp": "-14 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 1036,
+        "v2022": 914,
+        "v2023": 963,
+        "v2024": 1171,
+        "v2025": 721,
+        "v2026": 480,
+        "comp": "-33%"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 32,
+        "v2022": 24,
+        "v2023": 19,
+        "v2024": 11,
+        "v2025": 2,
+        "v2026": 0,
+        "comp": "-2 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 74,
+        "v2022": 65,
+        "v2023": 57,
+        "v2024": 48,
+        "v2025": 30,
+        "v2026": 22,
+        "comp": "-8 REGISTROS"
+      }
+    ]
+  },
+  {
+    "dip": "5º DIP",
+    "zona": "OESTE",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 14,
+        "v2022": 13,
+        "v2023": 8,
+        "v2024": 16,
+        "v2025": 3,
+        "v2026": 3,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 1,
+        "v2022": 0,
+        "v2023": 0,
+        "v2024": 0,
+        "v2025": 0,
+        "v2026": 0,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 19,
+        "v2022": 7,
+        "v2023": 4,
+        "v2024": 4,
+        "v2025": 3,
+        "v2026": 3,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 11,
+        "v2022": 24,
+        "v2023": 9,
+        "v2024": 15,
+        "v2025": 24,
+        "v2026": 9,
+        "comp": "-15 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 13,
+        "v2022": 10,
+        "v2023": 3,
+        "v2024": 3,
+        "v2025": 4,
+        "v2026": 2,
+        "comp": "-2 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 284,
+        "v2022": 236,
+        "v2023": 313,
+        "v2024": 230,
+        "v2025": 167,
+        "v2026": 92,
+        "comp": "-45%"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 6,
+        "v2022": 6,
+        "v2023": 2,
+        "v2024": 2,
+        "v2025": 0,
+        "v2026": 0,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 22,
+        "v2022": 17,
+        "v2023": 37,
+        "v2024": 10,
+        "v2025": 14,
+        "v2026": 7,
+        "comp": "-7 REGISTROS"
+      }
+    ]
+  },
+  {
+    "dip": "8º DIP",
+    "zona": "OESTE",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 83,
+        "v2022": 86,
+        "v2023": 41,
+        "v2024": 30,
+        "v2025": 22,
+        "v2026": 34,
+        "comp": "+12 REGISTROS"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 1,
+        "v2022": 4,
+        "v2023": 0,
+        "v2024": 0,
+        "v2025": 0,
+        "v2026": 0,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 20,
+        "v2022": 35,
+        "v2023": 25,
+        "v2024": 22,
+        "v2025": 13,
+        "v2026": 7,
+        "comp": "-6 REGISTROS"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 30,
+        "v2022": 37,
+        "v2023": 27,
+        "v2024": 47,
+        "v2025": 27,
+        "v2026": 23,
+        "comp": "-4 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 23,
+        "v2022": 13,
+        "v2023": 11,
+        "v2024": 2,
+        "v2025": 6,
+        "v2026": 2,
+        "comp": "-4 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 533,
+        "v2022": 501,
+        "v2023": 567,
+        "v2024": 422,
+        "v2025": 344,
+        "v2026": 194,
+        "comp": "-44%"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 50,
+        "v2022": 23,
+        "v2023": 18,
+        "v2024": 9,
+        "v2025": 9,
+        "v2026": 3,
+        "comp": "-6 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 35,
+        "v2022": 36,
+        "v2023": 27,
+        "v2024": 29,
+        "v2025": 12,
+        "v2026": 8,
+        "comp": "-4 REGISTROS"
+      }
+    ]
+  },
+  {
+    "dip": "19º DIP",
+    "zona": "OESTE",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 8,
+        "v2022": 13,
+        "v2023": 7,
+        "v2024": 9,
+        "v2025": 10,
+        "v2026": 10,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 1,
+        "v2022": 1,
+        "v2023": 0,
+        "v2024": 0,
+        "v2025": 0,
+        "v2026": 0,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 37,
+        "v2022": 20,
+        "v2023": 12,
+        "v2024": 19,
+        "v2025": 11,
+        "v2026": 6,
+        "comp": "-5 REGISTROS"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 33,
+        "v2022": 30,
+        "v2023": 26,
+        "v2024": 21,
+        "v2025": 24,
+        "v2026": 15,
+        "comp": "-9 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 16,
+        "v2022": 16,
+        "v2023": 9,
+        "v2024": 7,
+        "v2025": 5,
+        "v2026": 4,
+        "comp": "-1 REGISTRO"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 453,
+        "v2022": 413,
+        "v2023": 465,
+        "v2024": 485,
+        "v2025": 260,
+        "v2026": 144,
+        "comp": "-45%"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 40,
+        "v2022": 55,
+        "v2023": 29,
+        "v2024": 23,
+        "v2025": 20,
+        "v2026": 10,
+        "comp": "-10 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 37,
+        "v2022": 35,
+        "v2023": 29,
+        "v2024": 40,
+        "v2025": 16,
+        "v2026": 9,
+        "comp": "-7 REGISTROS"
+      }
+    ]
+  },
+  {
+    "dip": "20º DIP",
+    "zona": "OESTE",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 56,
+        "v2022": 69,
+        "v2023": 52,
+        "v2024": 40,
+        "v2025": 26,
+        "v2026": 15,
+        "comp": "-11 REGISTROS"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 1,
+        "v2022": 2,
+        "v2023": 3,
+        "v2024": 0,
+        "v2025": 1,
+        "v2026": 1,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 60,
+        "v2022": 39,
+        "v2023": 39,
+        "v2024": 22,
+        "v2025": 21,
+        "v2026": 25,
+        "comp": "+4 REGISTROS"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 47,
+        "v2022": 28,
+        "v2023": 25,
+        "v2024": 27,
+        "v2025": 34,
+        "v2026": 20,
+        "comp": "-14 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 42,
+        "v2022": 35,
+        "v2023": 18,
+        "v2024": 13,
+        "v2025": 10,
+        "v2026": 10,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 487,
+        "v2022": 518,
+        "v2023": 617,
+        "v2024": 552,
+        "v2025": 315,
+        "v2026": 206,
+        "comp": "-35%"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 108,
+        "v2022": 79,
+        "v2023": 27,
+        "v2024": 18,
+        "v2025": 30,
+        "v2026": 8,
+        "comp": "-22 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 39,
+        "v2022": 69,
+        "v2023": 38,
+        "v2024": 46,
+        "v2025": 25,
+        "v2026": 15,
+        "comp": "-10 REGISTROS"
+      }
+    ]
+  },
+  {
+    "dip": "21º DIP",
+    "zona": "OESTE",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 7,
+        "v2022": 6,
+        "v2023": 6,
+        "v2024": 2,
+        "v2025": 4,
+        "v2026": 4,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 0,
+        "v2022": 0,
+        "v2023": 0,
+        "v2024": 0,
+        "v2025": 0,
+        "v2026": 0,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 16,
+        "v2022": 6,
+        "v2023": 6,
+        "v2024": 6,
+        "v2025": 1,
+        "v2026": 0,
+        "comp": "-1 REGISTRO"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 15,
+        "v2022": 15,
+        "v2023": 13,
+        "v2024": 12,
+        "v2025": 13,
+        "v2026": 4,
+        "comp": "-9 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 14,
+        "v2022": 4,
+        "v2023": 9,
+        "v2024": 3,
+        "v2025": 1,
+        "v2026": 3,
+        "comp": "+2 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 217,
+        "v2022": 207,
+        "v2023": 208,
+        "v2024": 186,
+        "v2025": 140,
+        "v2026": 68,
+        "comp": "-51%"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 2,
+        "v2022": 0,
+        "v2023": 1,
+        "v2024": 0,
+        "v2025": 0,
+        "v2026": 0,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 18,
+        "v2022": 11,
+        "v2023": 11,
+        "v2024": 4,
+        "v2025": 4,
+        "v2026": 7,
+        "comp": "+3 REGISTROS"
+      }
+    ]
+  },
+  {
+    "dip": "10º DIP",
+    "zona": "CENTRO OESTE",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 13,
+        "v2022": 18,
+        "v2023": 16,
+        "v2024": 8,
+        "v2025": 8,
+        "v2026": 1,
+        "comp": "-7 REGISTROS"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 0,
+        "v2022": 0,
+        "v2023": 0,
+        "v2024": 0,
+        "v2025": 1,
+        "v2026": 0,
+        "comp": "-1 REGISTRO"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 37,
+        "v2022": 31,
+        "v2023": 27,
+        "v2024": 13,
+        "v2025": 14,
+        "v2026": 5,
+        "comp": "-9 REGISTROS"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 54,
+        "v2022": 51,
+        "v2023": 40,
+        "v2024": 52,
+        "v2025": 35,
+        "v2026": 30,
+        "comp": "-5 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 23,
+        "v2022": 28,
+        "v2023": 12,
+        "v2024": 8,
+        "v2025": 6,
+        "v2026": 5,
+        "comp": "-1 REGISTRO"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 714,
+        "v2022": 758,
+        "v2023": 718,
+        "v2024": 672,
+        "v2025": 450,
+        "v2026": 265,
+        "comp": "-41%"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 6,
+        "v2022": 28,
+        "v2023": 9,
+        "v2024": 4,
+        "v2025": 4,
+        "v2026": 1,
+        "comp": "-3 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 76,
+        "v2022": 70,
+        "v2023": 49,
+        "v2024": 35,
+        "v2025": 29,
+        "v2026": 8,
+        "comp": "-21 REGISTROS"
+      }
+    ]
+  },
+  {
+    "dip": "17º DIP",
+    "zona": "CENTRO OESTE",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 21,
+        "v2022": 15,
+        "v2023": 13,
+        "v2024": 4,
+        "v2025": 4,
+        "v2026": 2,
+        "comp": "-2 REGISTROS"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 0,
+        "v2022": 0,
+        "v2023": 1,
+        "v2024": 0,
+        "v2025": 0,
+        "v2026": 1,
+        "comp": "+1 REGISTRO"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 74,
+        "v2022": 30,
+        "v2023": 25,
+        "v2024": 16,
+        "v2025": 22,
+        "v2026": 4,
+        "comp": "-18 REGISTROS"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 31,
+        "v2022": 32,
+        "v2023": 31,
+        "v2024": 36,
+        "v2025": 26,
+        "v2026": 25,
+        "comp": "-1 REGISTRO"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 17,
+        "v2022": 21,
+        "v2023": 16,
+        "v2024": 4,
+        "v2025": 3,
+        "v2026": 4,
+        "comp": "+1 REGISTRO"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 638,
+        "v2022": 554,
+        "v2023": 486,
+        "v2024": 541,
+        "v2025": 366,
+        "v2026": 193,
+        "comp": "-47%"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 10,
+        "v2022": 14,
+        "v2023": 20,
+        "v2024": 10,
+        "v2025": 4,
+        "v2026": 2,
+        "comp": "-2 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 53,
+        "v2022": 23,
+        "v2023": 33,
+        "v2024": 19,
+        "v2025": 22,
+        "v2026": 9,
+        "comp": "-13 REGISTROS"
+      }
+    ]
+  },
+  {
+    "dip": "12º DIP",
+    "zona": "CENTRO SUL",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 12,
+        "v2022": 11,
+        "v2023": 12,
+        "v2024": 6,
+        "v2025": 7,
+        "v2026": 4,
+        "comp": "-3 REGISTROS"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 0,
+        "v2022": 0,
+        "v2023": 1,
+        "v2024": 1,
+        "v2025": 0,
+        "v2026": 1,
+        "comp": "+1 REGISTRO"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 77,
+        "v2022": 52,
+        "v2023": 17,
+        "v2024": 20,
+        "v2025": 19,
+        "v2026": 13,
+        "comp": "-6 REGISTROS"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 38,
+        "v2022": 29,
+        "v2023": 29,
+        "v2024": 48,
+        "v2025": 45,
+        "v2026": 34,
+        "comp": "-24%"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 33,
+        "v2022": 15,
+        "v2023": 12,
+        "v2024": 6,
+        "v2025": 8,
+        "v2026": 0,
+        "comp": "-8 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 756,
+        "v2022": 537,
+        "v2023": 632,
+        "v2024": 609,
+        "v2025": 523,
+        "v2026": 273,
+        "comp": "-48%"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 54,
+        "v2022": 50,
+        "v2023": 92,
+        "v2024": 47,
+        "v2025": 2,
+        "v2026": 1,
+        "comp": "-1 REGISTRO"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 92,
+        "v2022": 77,
+        "v2023": 50,
+        "v2024": 56,
+        "v2025": 32,
+        "v2026": 25,
+        "comp": "-7 REGISTROS"
+      }
+    ]
+  },
+  {
+    "dip": "16º DIP",
+    "zona": "CENTRO SUL",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 14,
+        "v2022": 6,
+        "v2023": 4,
+        "v2024": 6,
+        "v2025": 2,
+        "v2026": 3,
+        "comp": "+1 REGISTRO"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 2,
+        "v2022": 0,
+        "v2023": 1,
+        "v2024": 0,
+        "v2025": 0,
+        "v2026": 0,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 47,
+        "v2022": 26,
+        "v2023": 16,
+        "v2024": 12,
+        "v2025": 6,
+        "v2026": 4,
+        "comp": "-2 REGISTROS"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 30,
+        "v2022": 32,
+        "v2023": 35,
+        "v2024": 39,
+        "v2025": 41,
+        "v2026": 19,
+        "comp": "-22 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 8,
+        "v2022": 13,
+        "v2023": 1,
+        "v2024": 11,
+        "v2025": 1,
+        "v2026": 6,
+        "comp": "+5 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 419,
+        "v2022": 431,
+        "v2023": 412,
+        "v2024": 318,
+        "v2025": 234,
+        "v2026": 121,
+        "comp": "-48%"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 15,
+        "v2022": 22,
+        "v2023": 47,
+        "v2024": 16,
+        "v2025": 18,
+        "v2026": 0,
+        "comp": "-18 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 0,
+        "v2022": 0,
+        "v2023": 0,
+        "v2024": 0,
+        "v2025": 0,
+        "v2026": 0,
+        "comp": ""
+      }
+    ]
+  },
+  {
+    "dip": "22º DIP",
+    "zona": "CENTRO SUL",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 12,
+        "v2022": 14,
+        "v2023": 10,
+        "v2024": 10,
+        "v2025": 5,
+        "v2026": 3,
+        "comp": "-2 REGISTROS"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 0,
+        "v2022": 0,
+        "v2023": 1,
+        "v2024": 0,
+        "v2025": 0,
+        "v2026": 3,
+        "comp": "+3 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 23,
+        "v2022": 12,
+        "v2023": 14,
+        "v2024": 5,
+        "v2025": 3,
+        "v2026": 4,
+        "comp": "+1 REGISTRO"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 19,
+        "v2022": 29,
+        "v2023": 49,
+        "v2024": 40,
+        "v2025": 41,
+        "v2026": 23,
+        "comp": "-18 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 7,
+        "v2022": 11,
+        "v2023": 4,
+        "v2024": 5,
+        "v2025": 2,
+        "v2026": 0,
+        "comp": "-2 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 518,
+        "v2022": 468,
+        "v2023": 524,
+        "v2024": 534,
+        "v2025": 362,
+        "v2026": 197,
+        "comp": "-46%"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 14,
+        "v2022": 20,
+        "v2023": 44,
+        "v2024": 24,
+        "v2025": 1,
+        "v2026": 4,
+        "comp": "+3 REGISTROS"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 61,
+        "v2022": 49,
+        "v2023": 49,
+        "v2024": 41,
+        "v2025": 22,
+        "v2026": 8,
+        "comp": "-14 REGISTROS"
+      }
+    ]
+  },
+  {
+    "dip": "23º DIP",
+    "zona": "CENTRO SUL",
+    "itens": [
+      {
+        "natureza": "HOMICÍDIO",
+        "v2021": 6,
+        "v2022": 16,
+        "v2023": 19,
+        "v2024": 10,
+        "v2025": 3,
+        "v2026": 4,
+        "comp": "-1 REGISTRO"
+      },
+      {
+        "natureza": "LATROCÍNIO",
+        "v2021": 1,
+        "v2022": 0,
+        "v2023": 1,
+        "v2024": 1,
+        "v2025": 0,
+        "v2026": 0,
+        "comp": "NEUTRO"
+      },
+      {
+        "natureza": "ROUBO DE VEÍCULO",
+        "v2021": 20,
+        "v2022": 14,
+        "v2023": 14,
+        "v2024": 11,
+        "v2025": 10,
+        "v2026": 4,
+        "comp": "-6 REGISTROS"
+      },
+      {
+        "natureza": "FURTO DE VEÍCULO",
+        "v2021": 15,
+        "v2022": 23,
+        "v2023": 14,
+        "v2024": 28,
+        "v2025": 20,
+        "v2026": 21,
+        "comp": "+1 REGISTRO"
+      },
+      {
+        "natureza": "ROUBO EM RESIDÊNCIA",
+        "v2021": 6,
+        "v2022": 15,
+        "v2023": 6,
+        "v2024": 8,
+        "v2025": 4,
+        "v2026": 3,
+        "comp": "-1 REGISTRO"
+      },
+      {
+        "natureza": "ROUBO A TRANSEUNTE",
+        "v2021": 398,
+        "v2022": 308,
+        "v2023": 401,
+        "v2024": 479,
+        "v2025": 337,
+        "v2026": 216,
+        "comp": "-36%"
+      },
+      {
+        "natureza": "ROUBO A COLETIVO",
+        "v2021": 1,
+        "v2022": 7,
+        "v2023": 7,
+        "v2024": 5,
+        "v2025": 1,
+        "v2026": 0,
+        "comp": "-1 REGISTRO"
+      },
+      {
+        "natureza": "ROUBO EM ESTABELECIMENTO COMERCIAL",
+        "v2021": 40,
+        "v2022": 40,
+        "v2023": 37,
+        "v2024": 30,
+        "v2025": 28,
+        "v2026": 9,
+        "comp": "-19 REGISTROS"
+      }
+    ]
+  }
+]

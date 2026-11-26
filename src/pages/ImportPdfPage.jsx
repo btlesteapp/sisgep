@@ -2,6 +2,7 @@ import React from 'react';
 import PdfImporter from '../components/PdfImporter';
 import ZoneIndicators from '../components/ZoneIndicators';
 import ZoneMonthlyIndicators from '../components/ZoneMonthlyIndicators';
+import DipIndicators from '../components/DipIndicators';
 import { FileUp, Info } from 'lucide-react';
 
 const ImportPdfPage = () => {
@@ -66,6 +67,9 @@ const ImportPdfPage = () => {
         <ZoneIndicators />
         <div style={{ marginTop: '2rem' }}>
           <ZoneMonthlyIndicators />
+        </div>
+        <div style={{ marginTop: '2rem' }}>
+          <DipIndicators />
         </div>
       </div>
     </div>

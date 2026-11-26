@@ -12,6 +12,7 @@ import {
 import FlyerModal from '../components/FlyerModal';
 import ZoneIndicators from '../components/ZoneIndicators';
 import ZoneMonthlyIndicators from '../components/ZoneMonthlyIndicators';
+import DipIndicators from '../components/DipIndicators';
 
 const SectionTitle = ({ title, icon: Icon }) => (
   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem', marginTop: '1.5rem' }}>
@@ -1208,6 +1209,9 @@ const Dashboard = () => {
 
       {/* Indicadores Por Zona - Meses */}
       <ZoneMonthlyIndicators />
+
+      {/* Indicadores Por DIP do Fato */}
+      <DipIndicators />
 
       <style dangerouslySetInnerHTML={{
         __html: `
