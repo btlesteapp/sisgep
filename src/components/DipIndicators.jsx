@@ -2,7 +2,8 @@ import React, { useState, useMemo, useEffect } from 'react';
 import {
   ShieldAlert, TrendingDown, TrendingUp, Minus, Filter, Search,
   BarChart3, Table as TableIcon, Award, UploadCloud, RotateCcw,
-  Calendar, MapPin, Building2, Check, ChevronDown
+  Calendar, MapPin, Building2, Check, ChevronDown, ChevronUp,
+  Trophy, Medal, Sparkles
 } from 'lucide-react';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
@@ -29,8 +30,10 @@ export const DipIndicators = () => {
   const [selectedZona, setSelectedZona] = useState('TODAS');
   const [selectedDip, setSelectedDip] = useState('TODOS');
   const [searchTerm, setSearchTerm] = useState('');
-  const [viewMode, setViewMode] = useState('tabela'); // 'tabela' | 'grafico' | 'importar'
+  const [viewMode, setViewMode] = useState('tabela'); // 'tabela' | 'ranking' | 'grafico' | 'importar'
   const [chartCrime, setChartCrime] = useState('TODOS');
+  const [rankingSortBy, setRankingSortBy] = useState('queda_pct'); // 'queda_pct' | 'volume' | 'queda_abs'
+  const [showRankingQuick, setShowRankingQuick] = useState(true);
 
   // FILTRO DINÂMICO DE ANOS (ESTILO DASHBOARD / CRIMES)
   const [selectedYears, setSelectedYears] = useState([2021, 2022, 2023, 2024, 2025, 2026]);
@@ -148,6 +151,22 @@ export const DipIndicators = () => {
     });
   }, [dipSummaries, selectedZona, selectedDip]);
 
+  // RANKING DINÂMICO DOS MELHORES DIPS (1º LUGAR AO ÚLTIMO) COM BASE NO FILTRO APLICADO
+  const rankedDips = useMemo(() => {
+    const list = [...filteredSummaries];
+    if (rankingSortBy === 'queda_pct') {
+      // 1º lugar = Maior queda percentual (varPct mais negativo)
+      list.sort((a, b) => a.varPct - b.varPct);
+    } else if (rankingSortBy === 'volume') {
+      // 1º lugar = Menor volume de crimes no ano alvo
+      list.sort((a, b) => a.totTarget - b.totTarget);
+    } else if (rankingSortBy === 'queda_abs') {
+      // 1º lugar = Maior número de crimes reduzidos em absoluto (diff mais negativo)
+      list.sort((a, b) => a.diff - b.diff);
+    }
+    return list;
+  }, [filteredSummaries, rankingSortBy]);
+
   const totalOcorrenciasTarget = useMemo(() => {
     return filteredSummaries.reduce((acc, s) => acc + s.totTarget, 0);
   }, [filteredSummaries]);
@@ -161,7 +180,7 @@ export const DipIndicators = () => {
 
   // DIP com maior redução percentual
   const topReducaoDip = useMemo(() => {
-    const valid = [...filteredSummaries].filter(s => s.totBase >= 20);
+    const valid = [...filteredSummaries].filter(s => s.totBase >= 10);
     valid.sort((a, b) => a.varPct - b.varPct);
     return valid[0] || null;
   }, [filteredSummaries]);
@@ -301,6 +320,43 @@ export const DipIndicators = () => {
     }
   };
 
+  const getPositionBadge = (index) => {
+    if (index === 0) {
+      return {
+        label: '1º Lugar',
+        badge: '🥇 1º',
+        color: '#eab308',
+        bg: 'rgba(234, 179, 8, 0.18)',
+        border: '1px solid #eab308'
+      };
+    }
+    if (index === 1) {
+      return {
+        label: '2º Lugar',
+        badge: '🥈 2º',
+        color: '#94a3b8',
+        bg: 'rgba(148, 163, 184, 0.18)',
+        border: '1px solid #94a3b8'
+      };
+    }
+    if (index === 2) {
+      return {
+        label: '3º Lugar',
+        badge: '🥉 3º',
+        color: '#d97706',
+        bg: 'rgba(217, 119, 6, 0.18)',
+        border: '1px solid #d97706'
+      };
+    }
+    return {
+      label: `${index + 1}º Lugar`,
+      badge: `${index + 1}º`,
+      color: 'var(--text-muted)',
+      bg: 'rgba(255, 255, 255, 0.04)',
+      border: '1px solid var(--surface-border)'
+    };
+  };
+
   return (
     <section className="glass-panel" style={{ padding: '1.5rem', marginTop: '2rem', borderRadius: '16px' }}>
       {/* Header com Título Oficial */}
@@ -351,7 +407,7 @@ export const DipIndicators = () => {
           </div>
         </div>
 
-        {/* Abas: Tabela / Gráfico / Importar PDF / Restaurar */}
+        {/* Abas: Tabela / Ranking / Gráfico / Importar PDF / Restaurar */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
           <button
             onClick={() => setViewMode('tabela')}
@@ -371,6 +427,25 @@ export const DipIndicators = () => {
             }}
           >
             <TableIcon size={14} /> Tabela Oficial
+          </button>
+          <button
+            onClick={() => setViewMode('ranking')}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              padding: '8px 14px',
+              borderRadius: '8px',
+              fontSize: '0.75rem',
+              fontWeight: '700',
+              border: viewMode === 'ranking' ? '1px solid #eab308' : '1px solid var(--surface-border)',
+              background: viewMode === 'ranking' ? '#eab308' : 'transparent',
+              color: viewMode === 'ranking' ? '#000' : 'var(--text-muted)',
+              cursor: 'pointer',
+              transition: 'all 0.2s'
+            }}
+          >
+            <Trophy size={14} /> Ranking dos DIPs
           </button>
           <button
             onClick={() => setViewMode('grafico')}
@@ -485,20 +560,21 @@ export const DipIndicators = () => {
           </div>
         </div>
 
-        {/* Card 2: DIP com Maior Redução */}
-        {topReducaoDip && (
+        {/* Card 2: 1º Lugar do Ranking (DIP com Maior Redução) */}
+        {rankedDips.length > 0 && (
           <div style={{
             padding: '0.9rem',
             borderRadius: '12px',
-            background: 'var(--surface-color)',
-            border: '1px solid var(--surface-border)',
+            background: 'rgba(234, 179, 8, 0.04)',
+            border: '1.5px solid rgba(234, 179, 8, 0.4)',
             display: 'flex',
             flexDirection: 'column',
-            justifyContent: 'space-between'
+            justifyContent: 'space-between',
+            boxShadow: '0 4px 15px rgba(234, 179, 8, 0.08)'
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-              <span style={{ fontSize: '0.65rem', fontWeight: '800', color: '#10b981', textTransform: 'uppercase' }}>
-                🏆 MAIOR QUEDA PERCENTUAL
+              <span style={{ fontSize: '0.65rem', fontWeight: '900', color: '#eab308', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                🥇 1º LUGAR NO RANKING {selectedZona !== 'TODAS' ? `(${selectedZona})` : ''}
               </span>
               <span style={{
                 background: '#10b98115',
@@ -508,19 +584,19 @@ export const DipIndicators = () => {
                 fontSize: '0.65rem',
                 fontWeight: '800'
               }}>
-                {topReducaoDip.varPct.toFixed(1)}%
+                {rankedDips[0].varPct.toFixed(1)}%
               </span>
             </div>
             <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginTop: '6px' }}>
               <div>
-                <span style={{ fontSize: '1.20rem', fontWeight: '900', color: 'var(--text-color)' }}>
-                  {topReducaoDip.dip}
+                <span style={{ fontSize: '1.25rem', fontWeight: '900', color: 'var(--text-color)' }}>
+                  {rankedDips[0].dip}
                 </span>
-                <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginLeft: '4px' }}>({topReducaoDip.zona})</span>
+                <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginLeft: '4px' }}>({rankedDips[0].zona})</span>
               </div>
               <div style={{ textAlign: 'right' }}>
                 <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                  {topReducaoDip.totTarget} vs {topReducaoDip.totBase}
+                  {rankedDips[0].totTarget} vs {rankedDips[0].totBase}
                 </span>
               </div>
             </div>
@@ -569,7 +645,7 @@ export const DipIndicators = () => {
           </div>
         )}
 
-        {/* Card 4: Unidades Monitoradas */}
+        {/* Card 4: Unidades Monitoradas e Posições */}
         <div style={{
           padding: '0.9rem',
           borderRadius: '12px',
@@ -581,7 +657,7 @@ export const DipIndicators = () => {
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <span style={{ fontSize: '0.65rem', fontWeight: '800', color: 'var(--text-muted)', textTransform: 'uppercase' }}>
-              COBERTURA INTEGRADA
+              ESCOPO DO RANKING
             </span>
             <span style={{
               background: '#0ea5e915',
@@ -591,18 +667,20 @@ export const DipIndicators = () => {
               fontSize: '0.65rem',
               fontWeight: '800'
             }}>
-              100% CAPITAL
+              1º AO {rankedDips.length}º LUGAR
             </span>
           </div>
           <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginTop: '6px' }}>
             <div>
               <span style={{ fontSize: '1.35rem', fontWeight: '900', color: 'var(--text-color)' }}>
-                {filteredSummaries.length}
+                {rankedDips.length}
               </span>
-              <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginLeft: '4px' }}>DIPs exibidos</span>
+              <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginLeft: '4px' }}>
+                {selectedZona === 'TODAS' ? 'DIPs em Manaus' : `DIPs na Zona ${selectedZona}`}
+              </span>
             </div>
-            <span style={{ fontSize: '0.70rem', color: 'var(--text-muted)' }}>
-              6 Regiões Policiais
+            <span style={{ fontSize: '0.70rem', color: '#0ea5e9', fontWeight: '700' }}>
+              {selectedZona === 'TODAS' ? 'Todas as 6 Regiões' : selectedZona}
             </span>
           </div>
         </div>
@@ -715,6 +793,420 @@ export const DipIndicators = () => {
           </div>
         </div>
       </div>
+
+      {/* ========================================================================= */}
+      {/* SEÇÃO / ABA DE RANKING DOS MELHORES DIPS (1º AO ÚLTIMO LUGAR) */}
+      {/* ========================================================================= */}
+      {(viewMode === 'ranking' || (viewMode === 'tabela' && showRankingQuick)) && (
+        <div style={{
+          marginBottom: '1.5rem',
+          background: 'rgba(255, 255, 255, 0.02)',
+          border: '1px solid rgba(234, 179, 8, 0.35)',
+          borderRadius: '14px',
+          padding: '1.2rem',
+          boxShadow: '0 4px 20px rgba(0, 0, 0, 0.15)'
+        }}>
+          {/* Header do Ranking */}
+          <div style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '10px',
+            borderBottom: '1px solid var(--surface-border)',
+            paddingBottom: '0.8rem',
+            marginBottom: '1.2rem'
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <div style={{
+                background: 'rgba(234, 179, 8, 0.15)',
+                color: '#eab308',
+                padding: '6px',
+                borderRadius: '8px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center'
+              }}>
+                <Trophy size={18} />
+              </div>
+              <div>
+                <h3 style={{ fontSize: '0.92rem', fontWeight: '800', margin: 0, color: 'var(--text-color)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  RANKING DOS MELHORES DIPS — 1º AO {rankedDips.length}º LUGAR
+                  <span style={{
+                    fontSize: '0.62rem',
+                    fontWeight: '800',
+                    background: '#eab30820',
+                    color: '#eab308',
+                    padding: '2px 6px',
+                    borderRadius: '4px'
+                  }}>
+                    {selectedZona === 'TODAS' ? 'TODAS AS ZONAS' : `ZONA ${selectedZona}`}
+                  </span>
+                </h3>
+                <p style={{ fontSize: '0.70rem', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
+                  Classificação oficial por redução de ocorrências ({baseYear} vs {targetYear}) com base no filtro aplicado
+                </p>
+              </div>
+            </div>
+
+            {/* Controles de Ordenação e Ocultar */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontWeight: '700' }}>Critério:</span>
+                <select
+                  value={rankingSortBy}
+                  onChange={(e) => setRankingSortBy(e.target.value)}
+                  style={{
+                    padding: '4px 8px',
+                    borderRadius: '6px',
+                    border: '1px solid var(--surface-border)',
+                    background: 'var(--surface-color)',
+                    color: 'var(--text-color)',
+                    fontSize: '0.68rem',
+                    fontWeight: '700',
+                    outline: 'none',
+                    cursor: 'pointer'
+                  }}
+                >
+                  <option value="queda_pct">Maior Redução % (Padrão)</option>
+                  <option value="volume">Menor Volume de Ocorrências</option>
+                  <option value="queda_abs">Maior Queda Absoluta (Casos)</option>
+                </select>
+              </div>
+
+              {viewMode === 'tabela' && (
+                <button
+                  type="button"
+                  onClick={() => setShowRankingQuick(false)}
+                  title="Ocultar quadro de ranking acima da tabela"
+                  style={{
+                    padding: '4px 8px',
+                    borderRadius: '6px',
+                    border: '1px solid var(--surface-border)',
+                    background: 'transparent',
+                    color: 'var(--text-muted)',
+                    fontSize: '0.65rem',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '4px'
+                  }}
+                >
+                  <ChevronUp size={12} /> Ocultar Ranking
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* PÓDIO DOS 3 PRIMEIROS COLOCADOS (SE HOUVER AO MENOS 3 DIPS) */}
+          {rankedDips.length >= 3 && (
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+              gap: '0.8rem',
+              marginBottom: '1.2rem'
+            }}>
+              {/* 1º Lugar (Ouro) */}
+              <div
+                onClick={() => setSelectedDip(rankedDips[0].dip)}
+                style={{
+                  background: 'linear-gradient(135deg, rgba(234, 179, 8, 0.12) 0%, rgba(234, 179, 8, 0.03) 100%)',
+                  border: '1.5px solid #eab308',
+                  borderRadius: '12px',
+                  padding: '0.85rem',
+                  cursor: 'pointer',
+                  position: 'relative',
+                  overflow: 'hidden',
+                  boxShadow: '0 4px 15px rgba(234, 179, 8, 0.15)'
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span style={{ fontSize: '0.70rem', fontWeight: '900', color: '#eab308', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                    🥇 1º LUGAR
+                  </span>
+                  <span style={{
+                    background: '#10b98120',
+                    color: '#10b981',
+                    border: '1px solid #10b98140',
+                    padding: '2px 6px',
+                    borderRadius: '4px',
+                    fontSize: '0.65rem',
+                    fontWeight: '900'
+                  }}>
+                    {rankedDips[0].varPct <= 0 ? `${rankedDips[0].varPct.toFixed(1)}%` : `+${rankedDips[0].varPct.toFixed(1)}%`}
+                  </span>
+                </div>
+                <div style={{ marginTop: '8px' }}>
+                  <div style={{ fontSize: '1.25rem', fontWeight: '900', color: 'var(--text-color)' }}>
+                    {rankedDips[0].dip}
+                  </div>
+                  <div style={{ fontSize: '0.68rem', color: ZONA_COLORS[rankedDips[0].zona] || 'var(--text-muted)', fontWeight: '700' }}>
+                    ZONA {rankedDips[0].zona}
+                  </div>
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '8px', fontSize: '0.70rem', color: 'var(--text-muted)' }}>
+                  <span>{targetYear}: <strong>{rankedDips[0].totTarget}</strong></span>
+                  <span>{baseYear}: {rankedDips[0].totBase}</span>
+                  <span style={{ color: rankedDips[0].diff < 0 ? '#10b981' : '#ef4444', fontWeight: '800' }}>
+                    {rankedDips[0].diff > 0 ? `+${rankedDips[0].diff}` : `${rankedDips[0].diff}`}
+                  </span>
+                </div>
+              </div>
+
+              {/* 2º Lugar (Prata) */}
+              <div
+                onClick={() => setSelectedDip(rankedDips[1].dip)}
+                style={{
+                  background: 'linear-gradient(135deg, rgba(148, 163, 184, 0.12) 0%, rgba(148, 163, 184, 0.03) 100%)',
+                  border: '1.5px solid #94a3b8',
+                  borderRadius: '12px',
+                  padding: '0.85rem',
+                  cursor: 'pointer'
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span style={{ fontSize: '0.70rem', fontWeight: '900', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                    🥈 2º LUGAR
+                  </span>
+                  <span style={{
+                    background: '#10b98120',
+                    color: '#10b981',
+                    border: '1px solid #10b98140',
+                    padding: '2px 6px',
+                    borderRadius: '4px',
+                    fontSize: '0.65rem',
+                    fontWeight: '900'
+                  }}>
+                    {rankedDips[1].varPct <= 0 ? `${rankedDips[1].varPct.toFixed(1)}%` : `+${rankedDips[1].varPct.toFixed(1)}%`}
+                  </span>
+                </div>
+                <div style={{ marginTop: '8px' }}>
+                  <div style={{ fontSize: '1.20rem', fontWeight: '900', color: 'var(--text-color)' }}>
+                    {rankedDips[1].dip}
+                  </div>
+                  <div style={{ fontSize: '0.68rem', color: ZONA_COLORS[rankedDips[1].zona] || 'var(--text-muted)', fontWeight: '700' }}>
+                    ZONA {rankedDips[1].zona}
+                  </div>
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '8px', fontSize: '0.70rem', color: 'var(--text-muted)' }}>
+                  <span>{targetYear}: <strong>{rankedDips[1].totTarget}</strong></span>
+                  <span>{baseYear}: {rankedDips[1].totBase}</span>
+                  <span style={{ color: rankedDips[1].diff < 0 ? '#10b981' : '#ef4444', fontWeight: '800' }}>
+                    {rankedDips[1].diff > 0 ? `+${rankedDips[1].diff}` : `${rankedDips[1].diff}`}
+                  </span>
+                </div>
+              </div>
+
+              {/* 3º Lugar (Bronze) */}
+              <div
+                onClick={() => setSelectedDip(rankedDips[2].dip)}
+                style={{
+                  background: 'linear-gradient(135deg, rgba(217, 119, 6, 0.12) 0%, rgba(217, 119, 6, 0.03) 100%)',
+                  border: '1.5px solid #d97706',
+                  borderRadius: '12px',
+                  padding: '0.85rem',
+                  cursor: 'pointer'
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span style={{ fontSize: '0.70rem', fontWeight: '900', color: '#d97706', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                    🥉 3º LUGAR
+                  </span>
+                  <span style={{
+                    background: '#10b98120',
+                    color: '#10b981',
+                    border: '1px solid #10b98140',
+                    padding: '2px 6px',
+                    borderRadius: '4px',
+                    fontSize: '0.65rem',
+                    fontWeight: '900'
+                  }}>
+                    {rankedDips[2].varPct <= 0 ? `${rankedDips[2].varPct.toFixed(1)}%` : `+${rankedDips[2].varPct.toFixed(1)}%`}
+                  </span>
+                </div>
+                <div style={{ marginTop: '8px' }}>
+                  <div style={{ fontSize: '1.20rem', fontWeight: '900', color: 'var(--text-color)' }}>
+                    {rankedDips[2].dip}
+                  </div>
+                  <div style={{ fontSize: '0.68rem', color: ZONA_COLORS[rankedDips[2].zona] || 'var(--text-muted)', fontWeight: '700' }}>
+                    ZONA {rankedDips[2].zona}
+                  </div>
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '8px', fontSize: '0.70rem', color: 'var(--text-muted)' }}>
+                  <span>{targetYear}: <strong>{rankedDips[2].totTarget}</strong></span>
+                  <span>{baseYear}: {rankedDips[2].totBase}</span>
+                  <span style={{ color: rankedDips[2].diff < 0 ? '#10b981' : '#ef4444', fontWeight: '800' }}>
+                    {rankedDips[2].diff > 0 ? `+${rankedDips[2].diff}` : `${rankedDips[2].diff}`}
+                  </span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* TABELA COMPLETA DO RANKING (1º AO ÚLTIMO LUGAR) */}
+          <div style={{ overflowX: 'auto', borderRadius: '10px', border: '1px solid var(--surface-border)' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'center', fontSize: '0.74rem' }}>
+              <thead>
+                <tr style={{ background: 'var(--surface-border)', color: 'var(--text-color)', fontWeight: '800', textTransform: 'uppercase' }}>
+                  <th style={{ padding: '8px 10px', width: '80px' }}>POSIÇÃO</th>
+                  <th style={{ padding: '8px 12px', textAlign: 'left', minWidth: '120px' }}>DIP DO FATO</th>
+                  <th style={{ padding: '8px 10px', textAlign: 'left', minWidth: '110px' }}>ZONA POLICIAL</th>
+                  <th style={{ padding: '8px 10px', minWidth: '90px' }}>OCORRÊNCIAS {targetYear}</th>
+                  <th style={{ padding: '8px 10px', minWidth: '90px' }}>OCORRÊNCIAS {baseYear}</th>
+                  <th style={{ padding: '8px 10px', minWidth: '90px' }}>DIFERENÇA</th>
+                  <th style={{ padding: '8px 12px', minWidth: '130px' }}>DESEMPENHO / VARIAÇÃO %</th>
+                  <th style={{ padding: '8px 10px', minWidth: '90px' }}>AÇÃO</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rankedDips.map((item, idx) => {
+                  const pos = getPositionBadge(idx);
+                  const isTop3 = idx < 3;
+                  const isSelected = selectedDip === item.dip;
+
+                  return (
+                    <tr
+                      key={item.dip}
+                      style={{
+                        background: isSelected ? 'rgba(14, 165, 233, 0.12)' : (idx % 2 === 0 ? 'transparent' : 'rgba(255, 255, 255, 0.015)'),
+                        borderBottom: '1px solid var(--surface-border)'
+                      }}
+                    >
+                      {/* Posição */}
+                      <td style={{ padding: '7px 10px' }}>
+                        <span style={{
+                          display: 'inline-block',
+                          padding: '2px 8px',
+                          borderRadius: '6px',
+                          fontWeight: '900',
+                          fontSize: '0.72rem',
+                          color: pos.color,
+                          background: pos.bg,
+                          border: pos.border
+                        }}>
+                          {pos.badge}
+                        </span>
+                      </td>
+
+                      {/* Nome do DIP */}
+                      <td style={{ padding: '7px 12px', textAlign: 'left', fontWeight: '900', color: isTop3 ? pos.color : 'var(--text-color)' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                          <Building2 size={13} color={isTop3 ? pos.color : '#0ea5e9'} />
+                          {item.dip}
+                        </div>
+                      </td>
+
+                      {/* Zona */}
+                      <td style={{ padding: '7px 10px', textAlign: 'left' }}>
+                        <span style={{
+                          fontSize: '0.65rem',
+                          fontWeight: '800',
+                          color: ZONA_COLORS[item.zona] || 'var(--text-muted)',
+                          background: `${ZONA_COLORS[item.zona] || '#94a3b8'}15`,
+                          padding: '2px 6px',
+                          borderRadius: '4px'
+                        }}>
+                          {item.zona}
+                        </span>
+                      </td>
+
+                      {/* Ocorrências Target */}
+                      <td style={{ padding: '7px 10px', fontWeight: '900', color: 'var(--text-color)' }}>
+                        {item.totTarget.toLocaleString('pt-BR')}
+                      </td>
+
+                      {/* Ocorrências Base */}
+                      <td style={{ padding: '7px 10px', color: 'var(--text-muted)' }}>
+                        {item.totBase.toLocaleString('pt-BR')}
+                      </td>
+
+                      {/* Diferença */}
+                      <td style={{
+                        padding: '7px 10px',
+                        fontWeight: '800',
+                        color: item.diff < 0 ? '#10b981' : (item.diff > 0 ? '#ef4444' : 'var(--text-muted)')
+                      }}>
+                        {item.diff > 0 ? `+${item.diff}` : `${item.diff}`}
+                      </td>
+
+                      {/* Variação % com Badge */}
+                      <td style={{ padding: '7px 12px' }}>
+                        <span style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '3px',
+                          padding: '3px 8px',
+                          borderRadius: '5px',
+                          fontSize: '0.68rem',
+                          fontWeight: '900',
+                          background: item.varPct <= 0 ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)',
+                          color: item.varPct <= 0 ? '#10b981' : '#ef4444',
+                          border: item.varPct <= 0 ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid rgba(239, 68, 68, 0.3)'
+                        }}>
+                          {item.varPct < 0 && <TrendingDown size={11} />}
+                          {item.varPct > 0 && <TrendingUp size={11} />}
+                          {item.varPct === 0 && <Minus size={11} />}
+                          {item.varPct <= 0 ? `${item.varPct.toFixed(1)}%` : `+${item.varPct.toFixed(1)}%`}
+                          {Math.abs(item.varPct) >= 20 && ' 👍'}
+                        </span>
+                      </td>
+
+                      {/* Botão de Filtrar */}
+                      <td style={{ padding: '7px 10px' }}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedDip(item.dip);
+                            setViewMode('tabela');
+                          }}
+                          style={{
+                            padding: '3px 8px',
+                            borderRadius: '5px',
+                            fontSize: '0.64rem',
+                            fontWeight: '700',
+                            border: '1px solid var(--surface-border)',
+                            background: isSelected ? '#0ea5e9' : 'transparent',
+                            color: isSelected ? '#fff' : 'var(--text-muted)',
+                            cursor: 'pointer'
+                          }}
+                        >
+                          {isSelected ? 'Filtrado' : 'Ver Dados'}
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* Botão para reabrir o ranking quando ocultado no modo tabela */}
+      {viewMode === 'tabela' && !showRankingQuick && (
+        <div style={{ marginBottom: '1rem', textAlign: 'center' }}>
+          <button
+            type="button"
+            onClick={() => setShowRankingQuick(true)}
+            style={{
+              padding: '6px 14px',
+              borderRadius: '8px',
+              border: '1px solid rgba(234, 179, 8, 0.4)',
+              background: 'rgba(234, 179, 8, 0.08)',
+              color: '#eab308',
+              fontSize: '0.72rem',
+              fontWeight: '800',
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px'
+            }}
+          >
+            <Trophy size={14} /> Exibir Ranking dos Melhores DIPs (1º ao {rankedDips.length}º Lugar)
+            <ChevronDown size={14} />
+          </button>
+        </div>
+      )}
 
       {/* ========================================================================= */}
       {/* MODO IMPORTAR PDF */}
