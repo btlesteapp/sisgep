@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import FlyerModal from '../components/FlyerModal';
 import ZoneIndicators from '../components/ZoneIndicators';
+import ZoneMonthlyIndicators from '../components/ZoneMonthlyIndicators';
 
 const SectionTitle = ({ title, icon: Icon }) => (
   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem', marginTop: '1.5rem' }}>
@@ -1204,6 +1205,9 @@ const Dashboard = () => {
 
       {/* Indicadores Por Zona (PDF / Estatísticas Oficiais de Manaus) */}
       <ZoneIndicators />
+
+      {/* Indicadores Por Zona - Meses */}
+      <ZoneMonthlyIndicators />
 
       <style dangerouslySetInnerHTML={{
         __html: `

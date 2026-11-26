@@ -1,6 +1,7 @@
 import React from 'react';
 import PdfImporter from '../components/PdfImporter';
 import ZoneIndicators from '../components/ZoneIndicators';
+import ZoneMonthlyIndicators from '../components/ZoneMonthlyIndicators';
 import { FileUp, Info } from 'lucide-react';
 
 const ImportPdfPage = () => {
@@ -63,6 +64,9 @@ const ImportPdfPage = () => {
           Visualização Atual do Dashboard
         </h2>
         <ZoneIndicators />
+        <div style={{ marginTop: '2rem' }}>
+          <ZoneMonthlyIndicators />
+        </div>
       </div>
     </div>
   );
