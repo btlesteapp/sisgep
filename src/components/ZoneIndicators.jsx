@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import {
   MapPin, TrendingDown, TrendingUp, Minus, Filter, Search,
-  BarChart3, Table as TableIcon, ShieldAlert, Award, UploadCloud, RotateCcw
+  BarChart3, Table as TableIcon, ShieldAlert, Award, UploadCloud, RotateCcw, Calendar
 } from 'lucide-react';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
@@ -10,6 +10,7 @@ import {
 import PdfImporter from './PdfImporter';
 import { db, isFirebaseReady } from '../lib/firebase';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { MultiYearFilterBar, ALL_YEARS, formatYearRange } from './FilterBars';
 
 export const DEFAULT_ZONE_DATA = [
   {
@@ -84,6 +85,13 @@ export const ZoneIndicators = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [viewMode, setViewMode] = useState('tabela'); // 'tabela' | 'grafico' | 'importar'
 
+  // FILTRO DINÂMICO DE ANOS (ESTILO CRIMES / PRODUTIVIDADE)
+  const [selectedYears, setSelectedYears] = useState([2021, 2022, 2023, 2024, 2025, 2026]);
+
+  const targetYear = selectedYears.length > 0 ? Math.max(...selectedYears) : 2026;
+  const baseYear = selectedYears.length > 1 ? Math.min(...selectedYears) : (targetYear > 2021 ? targetYear - 1 : targetYear);
+  const yearRangeLabel = formatYearRange(selectedYears);
+
   const sanitizeZoneData = (data) => {
     if (!Array.isArray(data) || data.length === 0) return DEFAULT_ZONE_DATA;
     const isCorrupted = data.some(z => 
@@ -128,21 +136,22 @@ export const ZoneIndicators = () => {
 
   const zonasList = ['TODAS', ...zoneData.map(z => z.zona)];
 
-  // Totais por Zona em 2026 vs 2025
+  // Totais por Zona calculados dinamicamente com base nos anos selecionados
   const zoneSummaries = useMemo(() => {
     return zoneData.map(z => {
-      const total2025 = z.itens.reduce((acc, curr) => acc + (curr.v2025 || 0), 0);
-      const total2026 = z.itens.reduce((acc, curr) => acc + (curr.v2026 || 0), 0);
-      const varPct = total2025 > 0 ? ((total2026 - total2025) / total2025) * 100 : 0;
+      const totBase = z.itens.reduce((acc, curr) => acc + Number(curr['v' + baseYear] || 0), 0);
+      const totTarget = z.itens.reduce((acc, curr) => acc + Number(curr['v' + targetYear] || 0), 0);
+      const diff = totTarget - totBase;
+      const varPct = totBase > 0 ? (diff / totBase) * 100 : 0;
       return {
         zona: z.zona,
-        total2025,
-        total2026,
+        totBase,
+        totTarget,
         varPct,
-        diff: total2026 - total2025
+        diff
       };
     });
-  }, [zoneData]);
+  }, [zoneData, baseYear, targetYear]);
 
   // Dados filtrados para a tabela
   const filteredData = useMemo(() => {
@@ -159,13 +168,16 @@ export const ZoneIndicators = () => {
 
   // Dados para o gráfico de comparação por Zona
   const chartData = useMemo(() => {
-    return zoneSummaries.map(s => ({
-      name: s.zona === 'CENTRO OESTE E CENTRO SUL' ? 'C. OESTE/SUL' : s.zona,
-      fullName: s.zona,
-      '2025': s.total2025,
-      '2026': s.total2026
-    }));
-  }, [zoneSummaries]);
+    return zoneSummaries.map(s => {
+      const item = {
+        name: s.zona === 'CENTRO OESTE E CENTRO SUL' ? 'C. OESTE/SUL' : s.zona,
+        fullName: s.zona
+      };
+      item[String(baseYear)] = s.totBase;
+      item[String(targetYear)] = s.totTarget;
+      return item;
+    });
+  }, [zoneSummaries, baseYear, targetYear]);
 
   const getBadgeStyle = (tipo) => {
     if (tipo === 'queda') {
@@ -216,7 +228,7 @@ export const ZoneIndicators = () => {
             <MapPin size={22} />
           </div>
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
               <h2 style={{ fontSize: '1.2rem', fontWeight: '800', margin: 0, letterSpacing: '-0.5px' }}>
                 INDICADORES POR ZONA - MANAUS
               </h2>
@@ -230,7 +242,7 @@ export const ZoneIndicators = () => {
                 fontWeight: '800',
                 textTransform: 'uppercase'
               }}>
-                JAN A SET (2021 A 2026)
+                JAN A SET ({yearRangeLabel})
               </span>
             </div>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem', margin: '3px 0 0 0' }}>
@@ -332,12 +344,12 @@ export const ZoneIndicators = () => {
         </div>
       </div>
 
-      {/* Mini Cards de Destaque por Zona (Ano 2026 vs 2025) */}
+      {/* Mini Cards de Destaque por Zona (Calculados Dinamicamente conforme os Anos Selecionados) */}
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))',
         gap: '0.8rem',
-        marginBottom: '1.5rem'
+        marginBottom: '1.2rem'
       }}>
         {zoneSummaries.map((item) => (
           <div
@@ -378,15 +390,15 @@ export const ZoneIndicators = () => {
             <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
               <div>
                 <span style={{ fontSize: '1.3rem', fontWeight: '800' }}>
-                  {item.total2026.toLocaleString('pt-BR')}
+                  {item.totTarget.toLocaleString('pt-BR')}
                 </span>
-                <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginLeft: '4px' }}>em 2026</span>
+                <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginLeft: '4px' }}>em {targetYear}</span>
               </div>
               <div style={{ textAlign: 'right' }}>
                 <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                  {item.total2025.toLocaleString('pt-BR')}
+                  {item.totBase.toLocaleString('pt-BR')}
                 </span>
-                <span style={{ fontSize: '0.6rem', color: 'var(--text-muted)', display: 'block' }}>(2025)</span>
+                <span style={{ fontSize: '0.6rem', color: 'var(--text-muted)', display: 'block' }}>({baseYear})</span>
               </div>
             </div>
           </div>
@@ -404,7 +416,18 @@ export const ZoneIndicators = () => {
         />
       ) : (
         <>
-          {/* Barra de Filtros e Busca */}
+          {/* ========================================================================= */}
+          {/* FILTRO DE ANOS (ESTILO DASHBOARD / CRIMES - CONFORME SOLICITADO NA IMAGEM) */}
+          {/* ========================================================================= */}
+          <MultiYearFilterBar
+            years={ALL_YEARS}
+            selectedYears={selectedYears}
+            onChange={setSelectedYears}
+            activeColor="#ef4444"
+            title="FILTRO DE ANOS (INDICADORES POR ZONA)"
+          />
+
+          {/* Barra de Filtros por Zona e Busca */}
           <div style={{
             display: 'flex',
             flexWrap: 'wrap',
@@ -449,28 +472,27 @@ export const ZoneIndicators = () => {
               <Search size={14} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
               <input
                 type="text"
-                placeholder="Buscar crime (ex: Homicídio)..."
+                placeholder="Buscar crime (ex: Homicidio)..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 style={{
                   width: '100%',
-                  padding: '6px 12px 6px 30px',
+                  padding: '6px 10px 6px 32px',
                   borderRadius: '6px',
                   border: '1px solid var(--surface-border)',
                   background: 'var(--surface-color)',
                   color: 'var(--text-color)',
-                  fontSize: '0.75rem',
-                  outline: 'none'
+                  fontSize: '0.75rem'
                 }}
               />
             </div>
           </div>
 
-          {/* Conteúdo: Visualização em Tabela ou Gráfico */}
+          {/* Conteúdo Principal: Tabela Oficial ou Gráfico */}
           {viewMode === 'grafico' ? (
             <div style={{ padding: '1rem', background: 'var(--surface-color)', borderRadius: '12px', border: '1px solid var(--surface-border)' }}>
               <h3 style={{ fontSize: '0.9rem', marginBottom: '1rem', color: 'var(--text-color)' }}>
-                Comparativo de Ocorrências Totais por Zona (Jan a Set - 2025 vs 2026)
+                Comparativo de Ocorrências Totais por Zona ({baseYear} vs {targetYear})
               </h3>
               <div style={{ height: '320px', width: '100%' }}>
                 <ResponsiveContainer width="100%" height="100%">
@@ -482,8 +504,8 @@ export const ZoneIndicators = () => {
                       contentStyle={{ background: 'var(--surface-color)', border: '1px solid var(--surface-border)', borderRadius: '8px', fontSize: '0.8rem' }}
                     />
                     <Legend wrapperStyle={{ fontSize: '0.75rem' }} />
-                    <Bar dataKey="2025" fill="#94a3b8" radius={[4, 4, 0, 0]} name="Ano 2025" />
-                    <Bar dataKey="2026" fill="var(--primary-color)" radius={[4, 4, 0, 0]} name="Ano 2026" />
+                    <Bar dataKey={String(baseYear)} fill="#94a3b8" radius={[4, 4, 0, 0]} name={`Ano ${baseYear}`} />
+                    <Bar dataKey={String(targetYear)} fill="var(--primary-color)" radius={[4, 4, 0, 0]} name={`Ano ${targetYear}`} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -495,30 +517,69 @@ export const ZoneIndicators = () => {
                   <tr style={{ background: 'var(--surface-border)', color: 'var(--text-color)', fontWeight: '800', textTransform: 'uppercase' }}>
                     <th style={{ padding: '10px 14px', textAlign: 'left', minWidth: '160px' }}>ZONA</th>
                     <th style={{ padding: '10px 14px', textAlign: 'left', minWidth: '220px' }}>NATUREZA</th>
-                    <th style={{ padding: '10px 8px' }}>2021</th>
-                    <th style={{ padding: '10px 8px' }}>2022</th>
-                    <th style={{ padding: '10px 8px' }}>2023</th>
-                    <th style={{ padding: '10px 8px' }}>2024</th>
-                    <th style={{ padding: '10px 8px', background: 'rgba(59, 130, 246, 0.08)' }}>2025</th>
-                    <th style={{ padding: '10px 8px', background: 'rgba(59, 130, 246, 0.15)', fontWeight: '900', color: 'var(--primary-color)' }}>2026</th>
-                    <th style={{ padding: '10px 12px', minWidth: '140px' }}>COMPARATIVO %</th>
+                    {selectedYears.map(yr => {
+                      const isTarget = yr === targetYear;
+                      return (
+                        <th
+                          key={yr}
+                          style={{
+                            padding: '10px 8px',
+                            minWidth: '65px',
+                            background: isTarget ? 'rgba(239, 68, 68, 0.12)' : 'transparent',
+                            color: isTarget ? '#ef4444' : 'inherit',
+                            fontWeight: isTarget ? '900' : '700'
+                          }}
+                        >
+                          {yr}
+                        </th>
+                      );
+                    })}
+                    <th style={{ padding: '10px 12px', minWidth: '140px' }}>
+                      COMPARATIVO % ({baseYear} vs {targetYear})
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
                   {filteredData.map((zonaObj) => {
                     return zonaObj.itens.map((item, idx) => {
-                      const badge = getBadgeStyle(item.tipo);
                       const isFirstOfZone = idx === 0;
+                      const isLastOfZone = idx === zonaObj.itens.length - 1;
+
+                      // Cálculo dinâmico do comparativo entre baseYear e targetYear
+                      const valBase = Number(item['v' + baseYear] ?? 0);
+                      const valTarget = Number(item['v' + targetYear] ?? 0);
+                      const diff = valTarget - valBase;
+                      const isGood = diff < 0; // Para crimes, queda é bom
+                      const useAbsolute = (valBase < 15 && valTarget < 15);
+                      const pct = valBase > 0 ? ((diff) / valBase) * 100 : (valTarget > 0 ? 100 : 0);
+                      const formattedDiff = diff > 0 ? `+${diff}` : `${diff}`;
+                      const formattedPct = `${pct > 0 ? `+${pct.toFixed(0)}%` : `${pct.toFixed(0)}%`}`;
+
+                      let badgeStyle = {
+                        background: 'rgba(148, 163, 184, 0.15)',
+                        color: 'var(--text-muted)',
+                        border: '1px solid rgba(148, 163, 184, 0.3)'
+                      };
+                      let badgeText = '— NEUTRO';
+                      let badgeType = 'neutro';
+
+                      if (diff !== 0) {
+                        badgeType = isGood ? 'queda' : 'alta';
+                        badgeStyle = getBadgeStyle(badgeType);
+                        badgeText = useAbsolute ? `${formattedDiff} REGISTROS` : `${formattedPct}${Math.abs(pct) >= 20 ? ' 👍' : ''}`;
+                      }
+
+                      // LINHA MAIS GROSSA NO INÍCIO E NO FINAL DE CADA ZONA (CONFORME SOLICITADO PELO USUÁRIO)
+                      const thickDivider = '3.5px solid var(--primary-color)';
 
                       return (
                         <tr
                           key={`${zonaObj.zona}-${item.natureza}`}
                           style={{
-                            borderBottom: '1px solid var(--surface-border)',
                             background: idx % 2 === 0 ? 'transparent' : 'rgba(255, 255, 255, 0.015)'
                           }}
                         >
-                          {/* Coluna ZONA com rowspan visual */}
+                          {/* Coluna ZONA com rowspan visual e bordas de separação grossas */}
                           {isFirstOfZone && (
                             <td
                               rowSpan={zonaObj.itens.length}
@@ -527,9 +588,13 @@ export const ZoneIndicators = () => {
                                 fontWeight: '900',
                                 textAlign: 'left',
                                 verticalAlign: 'middle',
-                                borderRight: '1px solid var(--surface-border)',
+                                borderRight: '2px solid var(--surface-border)',
+                                borderTop: thickDivider,
+                                borderBottom: thickDivider,
+                                borderLeft: '4px solid var(--primary-color)',
                                 color: 'var(--primary-color)',
-                                letterSpacing: '0.5px'
+                                letterSpacing: '0.5px',
+                                background: 'rgba(37, 99, 235, 0.04)'
                               }}
                             >
                               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -539,23 +604,44 @@ export const ZoneIndicators = () => {
                             </td>
                           )}
 
-                          {/* NATUREZA */}
-                          <td style={{ padding: '8px 14px', textAlign: 'left', fontWeight: '600', color: 'var(--text-color)' }}>
+                          {/* NATUREZA com linha grossa no começo (homicídio) e no fim (roubo em est. comercial) */}
+                          <td style={{
+                            padding: '8px 14px',
+                            textAlign: 'left',
+                            fontWeight: '600',
+                            color: 'var(--text-color)',
+                            borderTop: isFirstOfZone ? thickDivider : '1px solid var(--surface-border)',
+                            borderBottom: isLastOfZone ? thickDivider : '1px solid var(--surface-border)'
+                          }}>
                             {item.natureza}
                           </td>
 
-                          {/* ANOS */}
-                          <td style={{ padding: '8px 8px', color: 'var(--text-muted)' }}>{item.v2021}</td>
-                          <td style={{ padding: '8px 8px', color: 'var(--text-muted)' }}>{item.v2022}</td>
-                          <td style={{ padding: '8px 8px', color: 'var(--text-muted)' }}>{item.v2023}</td>
-                          <td style={{ padding: '8px 8px', color: 'var(--text-muted)' }}>{item.v2024}</td>
-                          <td style={{ padding: '8px 8px', background: 'rgba(59, 130, 246, 0.04)', fontWeight: '600' }}>{item.v2025}</td>
-                          <td style={{ padding: '8px 8px', background: 'rgba(59, 130, 246, 0.08)', fontWeight: '800', color: 'var(--primary-color)' }}>
-                            {item.v2026}
-                          </td>
+                          {/* ANOS SELECIONADOS DINAMICAMENTE */}
+                          {selectedYears.map(yr => {
+                            const isTarget = yr === targetYear;
+                            return (
+                              <td
+                                key={yr}
+                                style={{
+                                  padding: '8px 8px',
+                                  color: isTarget ? 'var(--text-color)' : 'var(--text-muted)',
+                                  fontWeight: isTarget ? '800' : '500',
+                                  background: isTarget ? 'rgba(239, 68, 68, 0.05)' : 'transparent',
+                                  borderTop: isFirstOfZone ? thickDivider : '1px solid var(--surface-border)',
+                                  borderBottom: isLastOfZone ? thickDivider : '1px solid var(--surface-border)'
+                                }}
+                              >
+                                {item['v' + yr] ?? 0}
+                              </td>
+                            );
+                          })}
 
-                          {/* COMPARATIVO BADGE */}
-                          <td style={{ padding: '8px 12px' }}>
+                          {/* COMPARATIVO BADGE DINÂMICO */}
+                          <td style={{
+                            padding: '8px 12px',
+                            borderTop: isFirstOfZone ? thickDivider : '1px solid var(--surface-border)',
+                            borderBottom: isLastOfZone ? thickDivider : '1px solid var(--surface-border)'
+                          }}>
                             <span
                               style={{
                                 display: 'inline-flex',
@@ -566,13 +652,13 @@ export const ZoneIndicators = () => {
                                 borderRadius: '6px',
                                 fontSize: '0.68rem',
                                 fontWeight: '800',
-                                ...badge
+                                ...badgeStyle
                               }}
                             >
-                              {item.tipo === 'queda' && <TrendingDown size={11} />}
-                              {item.tipo === 'alta' && <TrendingUp size={11} />}
-                              {item.tipo === 'neutro' && <Minus size={11} />}
-                              {item.comp}
+                              {badgeType === 'queda' && <TrendingDown size={11} />}
+                              {badgeType === 'alta' && <TrendingUp size={11} />}
+                              {badgeType === 'neutro' && <Minus size={11} />}
+                              {badgeText}
                             </span>
                           </td>
                         </tr>

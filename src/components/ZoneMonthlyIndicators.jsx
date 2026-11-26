@@ -12,6 +12,7 @@ import { db, isFirebaseReady } from '../lib/firebase';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { extractTextFromPdf } from '../utils/pdfParser';
 import INITIAL_DATA from '../data/zoneMonthlyIndicatorsData.json';
+import { MultiYearFilterBar, MonthFilterBar } from './FilterBars';
 
 const ALL_MONTHS = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
 const ALL_YEARS = [2021, 2022, 2023, 2024, 2025, 2026];
@@ -497,282 +498,26 @@ export const ZoneMonthlyIndicators = () => {
       </div>
 
       {/* ========================================================================= */}
-      {/* 1. FILTRO DE ANOS (ESTILO IDÊNTICO AOS OUTROS PAINÉIS DO DASHBOARD) */}
+      {/* 1. FILTRO DE ANOS (ESTILO DASHBOARD / CRIMES - CONFORME IMAGEM) */}
       {/* ========================================================================= */}
-      <div style={{
-        background: 'rgba(255, 255, 255, 0.02)',
-        border: '1px solid var(--surface-border)',
-        borderRadius: '12px',
-        padding: '10px 14px',
-        marginBottom: '0.8rem',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '8px'
-      }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <Calendar size={14} color="#10b981" />
-            <span style={{ fontSize: '0.72rem', fontWeight: '800', color: 'var(--text-color)', textTransform: 'uppercase' }}>
-              FILTRO DE ANOS (INDICADORES POR ZONA - MESES):
-            </span>
-            <span style={{
-              fontSize: '0.68rem',
-              fontWeight: '700',
-              color: '#10b981',
-              background: 'rgba(16, 185, 129, 0.12)',
-              padding: '2px 8px',
-              borderRadius: '6px'
-            }}>
-              {yearRangeLabel}
-            </span>
-          </div>
-
-          {/* Atalhos Rápidos de Anos */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', flexWrap: 'wrap' }}>
-            <button
-              type="button"
-              onClick={() => setSelectedYears([...ALL_YEARS])}
-              style={{
-                padding: '3px 8px',
-                borderRadius: '5px',
-                fontSize: '0.65rem',
-                fontWeight: '700',
-                border: '1px solid var(--surface-border)',
-                background: selectedYears.length === 6 ? '#10b981' : 'transparent',
-                color: selectedYears.length === 6 ? '#fff' : 'var(--text-muted)',
-                cursor: 'pointer'
-              }}
-            >
-              Todos (2021 a 2026)
-            </button>
-            <button
-              type="button"
-              onClick={() => setSelectedYears([2025, 2026])}
-              style={{
-                padding: '3px 8px',
-                borderRadius: '5px',
-                fontSize: '0.65rem',
-                fontWeight: '700',
-                border: '1px solid var(--surface-border)',
-                background: selectedYears.length === 2 && selectedYears.includes(2025) && selectedYears.includes(2026) ? '#10b981' : 'transparent',
-                color: selectedYears.length === 2 && selectedYears.includes(2025) && selectedYears.includes(2026) ? '#fff' : 'var(--text-muted)',
-                cursor: 'pointer'
-              }}
-            >
-              2025 vs 2026
-            </button>
-            <button
-              type="button"
-              onClick={() => setSelectedYears([2024, 2025, 2026])}
-              style={{
-                padding: '3px 8px',
-                borderRadius: '5px',
-                fontSize: '0.65rem',
-                fontWeight: '700',
-                border: '1px solid var(--surface-border)',
-                background: selectedYears.length === 3 && selectedYears.includes(2024) ? '#10b981' : 'transparent',
-                color: selectedYears.length === 3 && selectedYears.includes(2024) ? '#fff' : 'var(--text-muted)',
-                cursor: 'pointer'
-              }}
-            >
-              2024 a 2026
-            </button>
-            <button
-              type="button"
-              onClick={() => setSelectedYears([2021, 2026])}
-              style={{
-                padding: '3px 8px',
-                borderRadius: '5px',
-                fontSize: '0.65rem',
-                fontWeight: '700',
-                border: '1px solid var(--surface-border)',
-                background: selectedYears.length === 2 && selectedYears.includes(2021) && selectedYears.includes(2026) ? '#10b981' : 'transparent',
-                color: selectedYears.length === 2 && selectedYears.includes(2021) && selectedYears.includes(2026) ? '#fff' : 'var(--text-muted)',
-                cursor: 'pointer'
-              }}
-            >
-              2021 vs 2026
-            </button>
-          </div>
-        </div>
-
-        {/* Pílulas de Cada Ano */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
-          {ALL_YEARS.map(yr => {
-            const isSelected = selectedYears.includes(yr);
-            return (
-              <button
-                key={yr}
-                type="button"
-                onClick={() => toggleYear(yr)}
-                style={{
-                  flex: '1 0 calc(16.66% - 4px)',
-                  minWidth: '55px',
-                  padding: '6px 4px',
-                  borderRadius: '6px',
-                  fontSize: '0.70rem',
-                  fontWeight: isSelected ? '800' : '600',
-                  border: isSelected ? '1px solid #10b981' : '1px solid var(--surface-border)',
-                  background: isSelected ? '#10b981' : 'rgba(255, 255, 255, 0.02)',
-                  color: isSelected ? '#ffffff' : 'var(--text-muted)',
-                  cursor: 'pointer',
-                  textAlign: 'center',
-                  transition: 'all 0.15s ease'
-                }}
-              >
-                {isSelected ? `✓ ${yr}` : yr}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      <MultiYearFilterBar
+        years={ALL_YEARS}
+        selectedYears={selectedYears}
+        onChange={setSelectedYears}
+        activeColor="#ef4444"
+        title="FILTRO DE ANOS (INDICADORES POR ZONA - MESES)"
+      />
 
       {/* ========================================================================= */}
-      {/* 2. FILTRO DE MESES (ESTILO IDÊNTICO AOS OUTROS PAINÉIS DO DASHBOARD) */}
+      {/* 2. FILTRO DE MESES (ESTILO DASHBOARD / CRIMES - CONFORME IMAGEM) */}
       {/* ========================================================================= */}
-      <div style={{
-        background: 'rgba(255, 255, 255, 0.02)',
-        border: '1px solid var(--surface-border)',
-        borderRadius: '12px',
-        padding: '10px 14px',
-        marginBottom: '1rem',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '8px'
-      }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <Calendar size={14} color="#10b981" />
-            <span style={{ fontSize: '0.72rem', fontWeight: '800', color: 'var(--text-color)', textTransform: 'uppercase' }}>
-              FILTRO DE MESES (INDICADORES POR ZONA - MESES):
-            </span>
-            <span style={{
-              fontSize: '0.68rem',
-              fontWeight: '700',
-              color: '#10b981',
-              background: 'rgba(16, 185, 129, 0.12)',
-              padding: '2px 8px',
-              borderRadius: '6px'
-            }}>
-              {getMonthsPeriodLabel()}
-            </span>
-          </div>
-
-          {/* Atalhos Rápidos de Meses */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', flexWrap: 'wrap' }}>
-            <button
-              type="button"
-              onClick={() => setSelectedMonths([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])}
-              style={{
-                padding: '3px 8px',
-                borderRadius: '5px',
-                fontSize: '0.65rem',
-                fontWeight: '700',
-                border: '1px solid var(--surface-border)',
-                background: selectedMonths.length === 12 ? '#10b981' : 'transparent',
-                color: selectedMonths.length === 12 ? '#fff' : 'var(--text-muted)',
-                cursor: 'pointer'
-              }}
-            >
-              Todos (Jan a Dez)
-            </button>
-            <button
-              type="button"
-              onClick={() => setSelectedMonths([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])}
-              style={{
-                padding: '3px 8px',
-                borderRadius: '5px',
-                fontSize: '0.65rem',
-                fontWeight: '700',
-                border: '1px solid var(--surface-border)',
-                background: selectedMonths.length === 10 && selectedMonths.every((m, idx) => m === idx) ? '#10b981' : 'transparent',
-                color: selectedMonths.length === 10 && selectedMonths.every((m, idx) => m === idx) ? '#fff' : 'var(--text-muted)',
-                cursor: 'pointer'
-              }}
-            >
-              Jan a Out
-            </button>
-            <button
-              type="button"
-              onClick={() => setSelectedMonths([0, 1, 2, 3, 4, 5, 6, 7, 8])}
-              style={{
-                padding: '3px 8px',
-                borderRadius: '5px',
-                fontSize: '0.65rem',
-                fontWeight: '700',
-                border: '1px solid var(--surface-border)',
-                background: selectedMonths.length === 9 && selectedMonths.every((m, idx) => m === idx) ? '#10b981' : 'transparent',
-                color: selectedMonths.length === 9 && selectedMonths.every((m, idx) => m === idx) ? '#fff' : 'var(--text-muted)',
-                cursor: 'pointer'
-              }}
-            >
-              Jan a Set
-            </button>
-            <button
-              type="button"
-              onClick={() => setSelectedMonths([0, 1, 2, 3, 4, 5])}
-              style={{
-                padding: '3px 8px',
-                borderRadius: '5px',
-                fontSize: '0.65rem',
-                fontWeight: '700',
-                border: '1px solid var(--surface-border)',
-                background: selectedMonths.length === 6 && selectedMonths.every((m, idx) => m === idx) ? '#10b981' : 'transparent',
-                color: selectedMonths.length === 6 && selectedMonths.every((m, idx) => m === idx) ? '#fff' : 'var(--text-muted)',
-                cursor: 'pointer'
-              }}
-            >
-              1º Sem
-            </button>
-            <button
-              type="button"
-              onClick={() => setSelectedMonths([6, 7, 8, 9, 10, 11])}
-              style={{
-                padding: '3px 8px',
-                borderRadius: '5px',
-                fontSize: '0.65rem',
-                fontWeight: '700',
-                border: '1px solid var(--surface-border)',
-                background: selectedMonths.length === 6 && selectedMonths.every((m, idx) => m === idx + 6) ? '#10b981' : 'transparent',
-                color: selectedMonths.length === 6 && selectedMonths.every((m, idx) => m === idx + 6) ? '#fff' : 'var(--text-muted)',
-                cursor: 'pointer'
-              }}
-            >
-              2º Sem
-            </button>
-          </div>
-        </div>
-
-        {/* Pílulas de Cada Mês */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
-          {ALL_MONTHS.map((m, idx) => {
-            const isSelected = selectedMonths.includes(idx);
-            return (
-              <button
-                key={m}
-                type="button"
-                onClick={() => toggleMonth(idx)}
-                style={{
-                  flex: '1 0 calc(8.33% - 4px)',
-                  minWidth: '40px',
-                  padding: '6px 4px',
-                  borderRadius: '6px',
-                  fontSize: '0.70rem',
-                  fontWeight: isSelected ? '800' : '600',
-                  border: isSelected ? '1px solid #10b981' : '1px solid var(--surface-border)',
-                  background: isSelected ? '#10b981' : 'rgba(255, 255, 255, 0.02)',
-                  color: isSelected ? '#ffffff' : 'var(--text-muted)',
-                  cursor: 'pointer',
-                  textAlign: 'center',
-                  transition: 'all 0.15s ease'
-                }}
-              >
-                {isSelected ? `✓ ${m}` : m}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      <MonthFilterBar
+        months={ALL_MONTHS}
+        selectedMonths={selectedMonths}
+        onChange={setSelectedMonths}
+        activeColor="#ef4444"
+        title="FILTRO DE MESES (INDICADORES POR ZONA - MESES)"
+      />
 
       {/* ========================================================================= */}
       {/* 3. BARRA DE FILTRO POR ZONA, BUSCA E MODO DE COLUNAS */}
@@ -957,20 +702,22 @@ export const ZoneMonthlyIndicators = () => {
             <tbody>
               {filteredData.map(z => {
                 return z.itens.map((item, idx) => {
+                  const isFirstOfZone = idx === 0;
+                  const isLastOfZone = idx === z.itens.length - 1;
                   const valBase = getItemMonthsTotal(item, baseYear, selectedMonths);
                   const valTarget = getItemMonthsTotal(item, targetYear, selectedMonths);
                   const badge = getBadge(valBase, valTarget, true);
+                  const thickDivider = '3.5px solid #10b981';
 
                   return (
                     <tr
                       key={`${z.zona}-${item.natureza}`}
                       style={{
-                        borderBottom: '1px solid var(--surface-border)',
                         background: idx % 2 === 0 ? 'transparent' : 'rgba(255, 255, 255, 0.015)'
                       }}
                     >
                       {/* Célula de Zona (rowSpan para agrupar todas as naturezas) */}
-                      {idx === 0 && (
+                      {isFirstOfZone && (
                         <td
                           rowSpan={z.itens.length}
                           style={{
@@ -978,8 +725,12 @@ export const ZoneMonthlyIndicators = () => {
                             textAlign: 'left',
                             fontWeight: '800',
                             color: ZONA_COLORS[z.zona] || '#10b981',
-                            verticalAlign: 'top',
-                            borderRight: '1px solid var(--surface-border)'
+                            verticalAlign: 'middle',
+                            borderRight: '2px solid var(--surface-border)',
+                            borderTop: thickDivider,
+                            borderBottom: thickDivider,
+                            borderLeft: `4px solid ${ZONA_COLORS[z.zona] || '#10b981'}`,
+                            background: 'rgba(16, 185, 129, 0.04)'
                           }}
                         >
                           <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
@@ -988,8 +739,15 @@ export const ZoneMonthlyIndicators = () => {
                         </td>
                       )}
 
-                      {/* Nome do Crime */}
-                      <td style={{ padding: '5px 10px', textAlign: 'left', fontWeight: '600', color: 'var(--text-color)' }}>
+                      {/* Nome do Crime com linha grossa no topo e na base de cada zona */}
+                      <td style={{
+                        padding: '6px 10px',
+                        textAlign: 'left',
+                        fontWeight: '600',
+                        color: 'var(--text-color)',
+                        borderTop: isFirstOfZone ? thickDivider : '1px solid var(--surface-border)',
+                        borderBottom: isLastOfZone ? thickDivider : '1px solid var(--surface-border)'
+                      }}>
                         {item.natureza}
                       </td>
 
@@ -1009,7 +767,9 @@ export const ZoneMonthlyIndicators = () => {
                                   padding: '5px 3px',
                                   borderLeft: yIdx === 0 ? '1px solid var(--surface-border)' : 'none',
                                   color: isTarget ? '#10b981' : (val > 0 ? 'var(--text-color)' : 'var(--text-muted)'),
-                                  fontWeight: isTarget ? '700' : '400'
+                                  fontWeight: isTarget ? '700' : '400',
+                                  borderTop: isFirstOfZone ? thickDivider : '1px solid var(--surface-border)',
+                                  borderBottom: isLastOfZone ? thickDivider : '1px solid var(--surface-border)'
                                 }}
                               >
                                 {val}
@@ -1028,7 +788,9 @@ export const ZoneMonthlyIndicators = () => {
                               padding: '5px 4px',
                               borderLeft: '1px solid var(--surface-border)',
                               color: val > 0 ? '#10b981' : 'var(--text-muted)',
-                              fontWeight: val > 0 ? '700' : '400'
+                              fontWeight: val > 0 ? '700' : '400',
+                              borderTop: isFirstOfZone ? thickDivider : '1px solid var(--surface-border)',
+                              borderBottom: isLastOfZone ? thickDivider : '1px solid var(--surface-border)'
                             }}
                           >
                             {val}
@@ -1039,20 +801,47 @@ export const ZoneMonthlyIndicators = () => {
                       {/* Células de Totais e Comparativo */}
                       {selectedYears.length > 1 ? (
                         <>
-                          <td style={{ padding: '5px 6px', fontWeight: '600', color: 'var(--text-muted)', borderLeft: '1.5px solid var(--surface-border)', background: 'rgba(255,255,255,0.015)' }}>
+                          <td style={{
+                            padding: '5px 6px',
+                            fontWeight: '600',
+                            color: 'var(--text-muted)',
+                            borderLeft: '1.5px solid var(--surface-border)',
+                            background: 'rgba(255,255,255,0.015)',
+                            borderTop: isFirstOfZone ? thickDivider : '1px solid var(--surface-border)',
+                            borderBottom: isLastOfZone ? thickDivider : '1px solid var(--surface-border)'
+                          }}>
                             {valBase}
                           </td>
-                          <td style={{ padding: '5px 6px', fontWeight: '900', color: '#10b981', background: 'rgba(16, 185, 129, 0.08)' }}>
+                          <td style={{
+                            padding: '5px 6px',
+                            fontWeight: '900',
+                            color: '#10b981',
+                            background: 'rgba(16, 185, 129, 0.08)',
+                            borderTop: isFirstOfZone ? thickDivider : '1px solid var(--surface-border)',
+                            borderBottom: isLastOfZone ? thickDivider : '1px solid var(--surface-border)'
+                          }}>
                             {valTarget}
                           </td>
-                          <td style={{ padding: '4px 6px' }}>
+                          <td style={{
+                            padding: '4px 6px',
+                            borderTop: isFirstOfZone ? thickDivider : '1px solid var(--surface-border)',
+                            borderBottom: isLastOfZone ? thickDivider : '1px solid var(--surface-border)'
+                          }}>
                             <span style={{ ...badge.style, padding: '2px 6px', borderRadius: '5px', fontSize: '0.62rem', fontWeight: '800', whiteSpace: 'nowrap' }}>
                               {badge.text}
                             </span>
                           </td>
                         </>
                       ) : (
-                        <td style={{ padding: '5px 6px', fontWeight: '900', color: '#10b981', borderLeft: '1.5px solid var(--surface-border)', background: 'rgba(16, 185, 129, 0.08)' }}>
+                        <td style={{
+                          padding: '5px 6px',
+                          fontWeight: '900',
+                          color: '#10b981',
+                          borderLeft: '1.5px solid var(--surface-border)',
+                          background: 'rgba(16, 185, 129, 0.08)',
+                          borderTop: isFirstOfZone ? thickDivider : '1px solid var(--surface-border)',
+                          borderBottom: isLastOfZone ? thickDivider : '1px solid var(--surface-border)'
+                        }}>
                           {getItemMonthsTotal(item, selectedYears[0], selectedMonths)}
                         </td>
                       )}
