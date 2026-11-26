@@ -242,7 +242,7 @@ export const ZoneIndicators = () => {
                 fontWeight: '800',
                 textTransform: 'uppercase'
               }}>
-                JAN A SET ({yearRangeLabel})
+                ACUMULADO OFICIAL ({yearRangeLabel})
               </span>
             </div>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem', margin: '3px 0 0 0' }}>
